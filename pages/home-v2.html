@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="LeagueForge V2 — The futuristic sports management engine. Neon-powered, cloud-synced, and built for scale.">
+    <title>LeagueForge — Future of Sports Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body class="page-v2">
+
+        <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="container header-grid">
+            <div class="header-logo">
+                <a href="index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span class="text-accent-v2">LeagueForge</span></a>
+            </div>
+            <nav class="nav-center" id="main-nav">
+                <div class="nav-dropdown">
+                    <a class="nav-link active" id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="index.html" class="dropdown-item">Home V1</a>
+                        <a href="home-v2.html" class="dropdown-item">Home V2</a>
+                    </div>
+                </div>
+                <a href="engine.html" class="nav-link ">Engine</a>
+                <a href="features.html" class="nav-link ">Features</a>
+                <a href="pricing.html" class="nav-link ">Pricing</a>
+                <a href="blog.html" class="nav-link ">Blog</a>
+                <a href="about.html" class="nav-link ">About Us</a>
+                <a href="contact.html" class="nav-link ">Contact Us</a>
+                <a href="login.html" class="btn btn-sm btn-primary mobile-cta" style="display: none;">Get Started</a>
+            </nav>
+            <div class="nav-actions-right">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                <a href="login.html" class="btn btn-sm btn-primary header-cta">Get Started</a>
+                <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+       SECTION 1 — IMMERSIVE NEON HERO
+       ============================================================ -->
+    <section class="hero-neon" id="hero">
+        <div class="container">
+            <div class="animate-slide-up">
+                <h1 class="hero-neon-title">The Future of<br>Sports Management</h1>
+                <p class="hero-neon-subtitle">Transform your league with a high-performance engine designed for the next
+                    generation of sports organizers.</p>
+                <div class="hero-actions" style="justify-content: center; gap: 20px;">
+                    <a href="login.html" class="btn btn-neon">Start Your Evolution</a>
+                    <a href="#ecosystem" class="btn btn-lg btn-glass">Explore View</a>
+                </div>
+            </div>
+
+            <div class="hero-neon-mockup">
+                <div class="hero-mesh-overlay">
+                    <img src="../assets/images/HomeV2-img/hero-mesh.svg" alt="" class="img-v2-preview"
+                        style="opacity: 0.3;">
+                </div>
+                <div class="hero-neon-stats">
+                    <div class="hero-stats-overlay">
+                        <h4>12.4k</h4>
+                        <span>Real-time Players</span>
+                    </div>
+                    <div class="hero-stats-overlay" style="margin-top: 40px;">
+                        <h4>99.9%</h4>
+                        <span>Sync Uptime</span>
+                    </div>
+                </div>
+                <!-- Mockup Image with Perspective -->
+                <div class="hero-mockup-main">
+                    <img src="../assets/images/HomeV2-img/Futuristic League Control Panel.jpg"
+                        alt="LeagueForge Interface Placeholder" class="img-v2-large" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 2 — MULTI-SPORT ECOSYSTEM
+       ============================================================ -->
+    <section class="ecosystem-section" id="ecosystem">
+        <div class="container">
+            <div class="section-header">
+                <h2>Multi-Sport <span class="text-accent-v2-alt">Ecosystem</span></h2>
+                <p>One engine, unified control for every competitive discipline.</p>
+            </div>
+            <div class="ecosystem-grid">
+                <div class="glass-card ecosystem-card">
+                    <div class="ecosystem-icon">
+                        <img src="../assets/images/HomeV2-img/Pro Football.jpg" alt="Football" class="img-v2-cover">
+                    </div>
+                    <h3>Pro Football</h3>
+                    <p>Advanced VAR support, substitution tracking, and league-wide heatmaps.</p>
+                    <div class="ecosystem-badge">Live Tracking</div>
+                </div>
+                <div class="glass-card ecosystem-card" style="border-top: 2px solid var(--color-neon-purple);">
+                    <div class="ecosystem-icon">
+                        <img src="../assets/images/HomeV2-img/EliteCricket.jpg" alt="Cricket" class="img-v2-cover">
+                    </div>
+                    <h3>Elite Cricket</h3>
+                    <p>Ball-by-ball analysis, dynamic DLS calculators, and tournament seeds.</p>
+                    <div class="ecosystem-badge">Data Driven</div>
+                </div>
+                <div class="glass-card ecosystem-card">
+                    <div class="ecosystem-icon">
+                        <img src="../assets/images/HomeV2-img/GlobalHoops.jpg" alt="Basketball" class="img-v2-cover">
+                    </div>
+                    <h3>Global Hoops</h3>
+                    <p>Shot clock integration, foul distribution, and seasonal draft tools.</p>
+                    <div class="ecosystem-badge">High Flux</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 3 — PRODUCT SHOWCASE SLIDER
+       ============================================================ -->
+    <section class="slider-section operational-showcase" id="showcase">
+        <div class="container">
+            <div class="section-header">
+                <h2>Operational <span class="text-accent-v2">Showcase</span></h2>
+                <p>A glimpse into the most powerful sports management UI ever built.</p>
+            </div>
+
+            <div class="perspective-slider">
+                <div class="showcase-frame">
+                    <img src="../assets/images/HomeV2-img/Operational Wireframe.jpg" alt="Operational Wireframe"
+                        loading="lazy">
+                </div>
+                <div class="slider-nav">
+                    <button class="nav-arrow" aria-label="Previous">←</button>
+                    <button class="nav-arrow" aria-label="Next">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 4 — SMART AUTOMATION COMPARISON
+       ============================================================ -->
+    <section class="compare-section" id="automation">
+        <div class="container">
+            <div class="section-header">
+                <h2>Strategic <span class="text-accent-v2-alt">Edge</span></h2>
+                <p>Why modern leagues are migrating from manual stacks to LeagueForge.</p>
+            </div>
+            <div class="compare-grid">
+                <div class="compare-col compare-manual">
+                    <h3>Manual Legacy</h3>
+                    <p>Fragmented and slow.</p>
+                    <div class="compare-list">
+                        <div class="compare-item">
+                            <span class="item-status status-error">
+                                <img src="../assets/images/HomeV2-img/icon-cross.svg" alt="" class="img-v2-icon">
+                            </span>
+                            <span>Manual Fixture Entry</span>
+                        </div>
+                        <div class="compare-item">
+                            <span class="item-status status-error">
+                                <img src="../assets/images/HomeV2-img/icon-cross.svg" alt="" class="img-v2-icon">
+                            </span>
+                            <span>Delayed Result Updates</span>
+                        </div>
+                        <div class="compare-item">
+                            <span class="item-status status-error">
+                                <img src="../assets/images/HomeV2-img/icon-cross.svg" alt="" class="img-v2-icon">
+                            </span>
+                            <span>Paper-based Check-ins</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="compare-col compare-forge">
+                    <h3>LeagueForge Engine</h3>
+                    <p>Automated and scalable.</p>
+                    <div class="compare-list">
+                        <div class="compare-item">
+                            <span class="item-status status-success">
+                                <img src="../assets/images/HomeV2-img/icon-check.svg" alt="" class="img-v2-icon"
+                                    style="filter: brightness(0);">
+                            </span>
+                            <span>AI-Powered Scheduling</span>
+                        </div>
+                        <div class="compare-item">
+                            <span class="item-status status-success">
+                                <img src="../assets/images/HomeV2-img/icon-check.svg" alt="" class="img-v2-icon"
+                                    style="filter: brightness(0);">
+                            </span>
+                            <span>Instant Global Sync</span>
+                        </div>
+                        <div class="compare-item">
+                            <span class="item-status status-success">
+                                <img src="../assets/images/HomeV2-img/icon-check.svg" alt="" class="img-v2-icon"
+                                    style="filter: brightness(0);">
+                            </span>
+                            <span>Digital Player IDs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 5 — TOURNAMENT SIMULATION
+       ============================================================ -->
+    <section class="tournament-section live-simulations" id="simulation">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live <span class="text-accent-v2">Simulations</span></h2>
+                <p>Monitor tournament flow with real-time bracket visualization.</p>
+            </div>
+            <div class="bracket-visual">
+                <div class="live-badge">LIVE FLOW</div>
+                <div class="bracket-grid">
+                    <div class="preview-card">
+                        <img src="../assets/images/HomeV2-img/Bracket Visualization.webp" alt="Bracket Visualization">
+                    </div>
+                    <div class="preview-card">
+                        <img src="../assets/images/HomeV2-img/Leaderboard Preview.webp" alt="Leaderboard Preview">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 6 — INFRASTRUCTURE LAYER
+       ============================================================ -->
+    <section class="infra-section core-architecture" id="performance">
+        <div class="container">
+            <div class="section-header">
+                <h2>Core <span class="text-accent-v2-alt">Architecture</span></h2>
+                <p>The tech stack that powers the world's most resilient leagues.</p>
+            </div>
+            <div class="infra-grid">
+                <div class="glass-card infra-card">
+                    <div class="infra-icon">
+                        <img src="../assets/images/HomeV2-img/icon-engine.svg" alt="Engine" class="img-v2-icon">
+                    </div>
+                    <h4>Flux Engine</h4>
+                    <p>High-speed result processing.</p>
+                </div>
+                <div class="glass-card infra-card">
+                    <div class="infra-icon">
+                        <img src="../assets/images/HomeV2-img/icon-cloud.svg" alt="Cloud" class="img-v2-icon">
+                    </div>
+                    <h4>Cloud Sync</h4>
+                    <p>Instant global state propagation.</p>
+                </div>
+                <div class="glass-card infra-card">
+                    <div class="infra-icon">
+                        <img src="../assets/images/HomeV2-img/icon-shield.svg" alt="Shield" class="img-v2-icon">
+                    </div>
+                    <h4>Shield Protocol</h4>
+                    <p>Multi-layer role security.</p>
+                </div>
+                <div class="glass-card infra-card">
+                    <div class="infra-icon">
+                        <img src="../assets/images/HomeV2-img/icon-rocket.svg" alt="Rocket" class="img-v2-icon">
+                    </div>
+                    <h4>Hyper Optimize</h4>
+                    <p>Optimized for zero latency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 7 — DARK GLASS TESTIMONIALS
+       ============================================================ -->
+    <section class="testimonials-v2 command-feedback" id="feedback">
+        <div class="container">
+            <div class="section-header">
+                <h2>Command <span class="text-accent-v2">Feedback</span></h2>
+                <p>Hear from the organizers leading the evolution.</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="testimonial-v2-card glass-card">
+                    <div class="profile-img">
+                        <img src="../assets/images/HomeV2-img/Marcus Thorne.png" alt="Avatar">
+                    </div>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-v2-text">"The transition to LeagueForge was like moving from analog to
+                        digital. The efficiency gains are unmatched."</p>
+                    <strong class="text-accent-v2">Marcus Thorne</strong>
+                    <span class="testimonial-v2-meta">Global Sports Hub</span>
+                </div>
+                <div class="testimonial-v2-card glass-card">
+                    <div class="profile-img">
+                        <img src="../assets/images/HomeV2-img/Sarah Jenkins.png" alt="Avatar">
+                    </div>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-v2-text">"A futuristic interface that actually delivers performance. Our
+                        engagement is up by 40%."</p>
+                    <strong class="text-accent-v2">Sarah Jenkins</strong>
+                    <span class="testimonial-v2-meta">Elite Football League</span>
+                </div>
+                <div class="testimonial-v2-card glass-card">
+                    <div class="profile-img">
+                        <img src="../assets/images/HomeV2-img/David Chen.png" alt="Avatar">
+                    </div>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-v2-text">"The bracket simulation tool is a game changer for our live events.
+                        Absolute perfection."</p>
+                    <strong class="text-accent-v2">David Chen</strong>
+                    <span class="testimonial-v2-meta">Pacific Basketball Assoc.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-main-grid">
+                <!-- Column 1: Branding -->
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                            <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                        </svg>
+                        <span>LeagueForge</span>
+                    </a>
+                    <p>High-performance sports management infrastructure for professional leagues, academies, and competitive organizations. We provide the technology that powers the next generation of global sports competition.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="GitHub">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Platform -->
+                <div class="footer-nav-column">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home V1</a></li>
+                        <li><a href="home-v2.html">Home V2</a></li>
+                        <li><a href="engine.html">Engine</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company & Account -->
+                <div class="footer-nav-column">
+                    <div class="footer-section-group">
+                        <div class="footer-sub-section">
+                            <h4 class="footer-heading">Company</h4>
+                            <ul class="footer-links">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-sub-section">
+                            <h4 class="footer-heading">Account</h4>
+                            <ul class="footer-links">
+                                <li><a href="dashboard-user.html">User Dashboard</a></li>
+                                <li><a href="dashboard-admin.html">Admin Dashboard</a></li>
+                                <li><a href="404.html">404 Page</a></li>
+                                <li><a href="coming-soon.html">Coming Soon</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Informed -->
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Stay Informed</h4>
+                    <div class="footer-newsletter-card">
+                        <p>Subscribe to our newsletter for platform updates and sports tech insights.</p>
+                        <form class="footer-newsletter-form" id="footer-newsletter-form">
+                            <input type="email" placeholder="Email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                        <span class="footer-tagline">Your data is secure. No spam, only industry insights.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 LeagueForge. Engineered for Excellence.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

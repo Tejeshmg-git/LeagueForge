@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="LeagueForge Journal — Premium insights into sports operations, tech innovation, and league scaling.">
+    <title>Journal — LeagueForge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+
+    <style>
+        /* ============================================================
+           PREMIUM SAAS REFINEMENT (FLUID & INTEGRATED)
+           ============================================================ */
+        :root {
+            --journal-accent: #6366F1;
+            --journal-accent-glow: rgba(99, 102, 241, 0.1);
+            --journal-bg: #FFFFFF;
+            --journal-bg-alt: #090E1A;
+            --journal-surface: #F8FAFC;
+            --journal-surface-alt: #121827;
+            --journal-border: #E2E8F0;
+            --journal-border-alt: rgba(255, 255, 255, 0.08);
+            --journal-text-main: #0F172A;
+            --journal-text-muted: #64748B;
+            --journal-text-alt: #F1F5F9;
+            --journal-transition: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+            --radius-container: 24px;
+            --radius-card: 20px;
+            --radius-btn: 12px;
+            --header-blur-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="dark"] {
+            --journal-bg: #090E1A;
+            --journal-bg-alt: #020617;
+            --journal-surface: #121827;
+            --journal-surface-alt: #0F172A;
+            --journal-border: rgba(255, 255, 255, 0.08);
+            --journal-border-alt: rgba(255, 255, 255, 0.12);
+            --journal-text-main: #F1F5F9;
+            --journal-text-muted: #94A3B8;
+            --journal-text-alt: #FFFFFF;
+            --header-blur-bg: rgba(9, 14, 26, 0.8);
+        }
+
+        body {
+            background-color: var(--journal-bg);
+            color: var(--journal-text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--journal-text-muted);
+            margin-bottom: 48px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            opacity: 0.8;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--journal-accent);
+            opacity: 0.6;
+        }
+
+        /* --- Global Reveal --- */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s var(--journal-transition), transform 0.8s var(--journal-transition);
+        }
+
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 1. EDITORIAL HERO (DARK & COMPACT) --- */
+        .premium-hero {
+            background: var(--journal-bg-alt);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--journal-border-alt);
+        }
+
+        .hero-mesh {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+            animation: heroPulse 10s infinite alternate ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes heroPulse {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+            color: var(--journal-text-alt);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--journal-accent);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            width: fit-content;
+            color: #A5B4FC;
+            /* Brighter Indigo */
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            margin-bottom: 32px;
+            color: var(--journal-text-alt);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+            line-height: 1.8;
+            margin: 0 auto 40px;
+            max-width: 640px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--journal-accent);
+            color: white;
+            padding: 16px 36px;
+            border-radius: var(--radius-btn);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--journal-transition);
+            width: fit-content;
+        }
+
+        .hero-button:hover {
+            transform: scale(1.02) translateY(-2px);
+            background: #4F46E5;
+            box-shadow: 0 10px 20px var(--journal-accent-glow);
+        }
+
+        /* Clean Section Dividers */
+        .section-separator {
+            height: 1px;
+            background: var(--journal-border);
+            width: 100%;
+            margin: 0;
+            pointer-events: none;
+            position: relative;
+            z-index: 5;
+            opacity: 0.5;
+        }
+
+        .v-dark-to-light,
+        .v-light-to-dark {
+            background: var(--journal-border);
+            height: 1px;
+        }
+
+        [data-theme="dark"] .v-dark-to-light,
+        [data-theme="dark"] .v-light-to-dark {
+            background: var(--journal-border-dark);
+        }
+
+        /* --- 2. TRENDING STRIP --- */
+        .trending-row {
+            padding: 100px 0;
+            background: var(--journal-bg);
+        }
+
+        .trending-list {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 10px 4px 40px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .trending-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .trending-item {
+            flex: 0 0 400px;
+            background: var(--journal-bg);
+            border: 1px solid var(--journal-border);
+            border-radius: var(--radius-card);
+            padding: 16px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            scroll-snap-align: start;
+            transition: var(--journal-transition);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .trending-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border-color: var(--journal-accent);
+        }
+
+        .trending-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--journal-surface);
+        }
+
+        .trending-copy h4 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .trending-copy span {
+            font-size: 0.75rem;
+            color: var(--journal-text-muted);
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        /* --- 2.5 POPULAR INTELLIGENCE --- */
+        .popular-section {
+            padding: 100px 0;
+            background: var(--journal-bg);
+            border-bottom: 1px solid var(--journal-border);
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 48px;
+        }
+
+        .popular-item {
+            display: flex;
+            gap: 24px;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--journal-transition);
+        }
+
+        .popular-rank {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--journal-border);
+            line-height: 1;
+            transition: color var(--journal-transition);
+        }
+
+        .popular-item:hover .popular-rank {
+            color: var(--journal-accent);
+        }
+
+        .popular-body h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            transition: color var(--journal-transition);
+        }
+
+        .popular-item:hover h4 {
+            color: var(--journal-accent);
+        }
+
+        .popular-body p {
+            font-size: 1rem;
+            color: var(--journal-text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+            max-width: 320px;
+        }
+
+        .popular-meta {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--journal-text-muted);
+            opacity: 0.7;
+        }
+
+        .pop-cat {
+            color: var(--journal-accent);
+            margin-right: 8px;
+        }
+
+        /* --- 2.7 AREAS OF INTELLIGENCE --- */
+        .areas-section {
+            padding: 100px 0;
+            background: var(--journal-surface);
+            border-bottom: 1px solid var(--journal-border);
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .area-card {
+            background: var(--journal-bg);
+            border: 1px solid var(--journal-border);
+            padding: 32px;
+            border-radius: var(--radius-card);
+            transition: var(--journal-transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .area-card:hover {
+            border-color: var(--journal-accent);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        .area-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--journal-text-main);
+        }
+
+        .area-card p {
+            font-size: 0.9rem;
+            color: var(--journal-text-muted);
+            line-height: 1.7;
+            margin: 0;
+            max-width: 280px;
+        }
+
+        /* --- 3. REFINED CATEGORY FILTER --- */
+        .filter-sticky {
+            padding: 30px 0;
+            background: var(--journal-bg);
+            border-bottom: 1px solid var(--journal-border);
+        }
+
+        .filter-tray {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            position: relative;
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--journal-text-muted);
+            padding: 10px 0;
+            cursor: pointer;
+            transition: color var(--journal-transition);
+            position: relative;
+        }
+
+        .filter-btn.active {
+            color: var(--journal-text-main);
+        }
+
+        .filter-underline {
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            background: var(--journal-accent);
+            transition: all 0.5s var(--journal-transition);
+            width: 0;
+            left: 0;
+        }
+
+        /* --- 4. FLUID ARTICLE GRID --- */
+        .journal-grid-section {
+            padding: 100px 0;
+        }
+
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .journal-card {
+            background: var(--journal-bg);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--journal-transition);
+            border: 1px solid var(--journal-border);
+        }
+
+        .journal-card:hover {
+            transform: translateY(-16px);
+            box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.12);
+            border-color: var(--journal-accent);
+        }
+
+        .card-header-v {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--journal-border);
+            background: #0f172a;
+        }
+
+        .card-header-v img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 1s var(--journal-transition);
+        }
+
+        .journal-card:hover .card-header-v img {
+            transform: scale(1.05);
+        }
+
+        .card-body-v {
+            padding: 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body-v h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            transition: color var(--journal-transition);
+        }
+
+        .journal-card:hover h3 {
+            color: var(--journal-accent);
+        }
+
+        .card-body-v p {
+            font-size: 1.05rem;
+            color: var(--journal-text-muted);
+            line-height: 1.7;
+            margin-bottom: 0;
+            max-width: 320px;
+        }
+
+        .arrow-v {
+            width: 22px;
+            height: 22px;
+            color: var(--journal-accent);
+            transition: transform 0.3s ease;
+        }
+
+        .journal-card:hover .arrow-v {
+            transform: translateX(6px);
+        }
+
+        /* --- 5. REDESIGNED FEATURED DARK SECTION --- */
+        .featured-breakout {
+            background: var(--journal-bg-alt);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            color: var(--journal-text-alt);
+        }
+
+        .breakout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            position: relative;
+        }
+
+        .breakout-visual {
+            position: relative;
+            border-radius: var(--radius-container);
+            overflow: hidden;
+            border: 1px solid var(--journal-border-alt);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .breakout-visual img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+        }
+
+        .breakout-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+        }
+
+        .breakout-info {
+            position: relative;
+        }
+
+        .breakout-info h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+            color: var(--journal-text-alt);
+        }
+
+        .breakout-info p {
+            font-size: 1.25rem;
+            color: #CBD5E1;
+            line-height: 1.7;
+            margin-bottom: 48px;
+        }
+
+        /* Animated connection lines */
+        .connector-line {
+            position: absolute;
+            top: 50%;
+            left: -120px;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--journal-accent));
+            animation: flowLine 3s infinite;
+        }
+
+        @keyframes flowLine {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+        }
+
+        /* --- 6. NEWSLETTER (CTA REFACTOR) --- */
+        .newsletter-fluid {
+            background: var(--journal-bg);
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .newsletter-brand-card {
+            background: linear-gradient(135deg, var(--journal-accent) 0%, #4338CA 100%);
+            border-radius: var(--radius-container);
+            padding: 80px 48px;
+            text-align: center;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px -15px rgba(99, 102, 241, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-brand-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .newsletter-brand-card h2 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 950;
+            color: #FFFFFF;
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .newsletter-brand-card p {
+            font-size: 1.25rem !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form-v {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 48px auto 0;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter-input-v {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .newsletter-input-v::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-input-v:focus {
+            outline: none;
+        }
+
+        .newsletter-btn-v {
+            background: #FFFFFF;
+            color: var(--journal-accent);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn-v:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background: #F8FAFC;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 1024px) {
+
+            .hero-glass-card,
+            .journal-grid,
+            .breakout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .popular-grid,
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .hero-content {
+                padding: 60px 30px;
+            }
+
+            .breakout-grid {
+                gap: 60px;
+            }
+
+            .breakout-visual img {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .popular-grid,
+            .areas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .popular-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .popular-rank {
+                font-size: 2.5rem;
+            }
+
+            .popular-body p {
+                max-width: 100%;
+            }
+
+            .filter-tray {
+                gap: 20px;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+
+            .filter-btn {
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .premium-hero {
+                padding: 60px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .area-card {
+                padding: 24px;
+            }
+
+            .newsletter-brand-card {
+                padding: 40px 24px;
+            }
+
+            .newsletter-form-v {
+                flex-direction: column;
+            }
+
+            .newsletter-btn-v {
+                width: 100%;
+            }
+        }
+
+        /* RTL Overrides */
+        [dir="rtl"] .arrow-v {
+            transform: rotate(180deg);
+        }
+
+        [dir="rtl"] .journal-card:hover .arrow-v {
+            transform: rotate(180deg) translateX(6px);
+        }
+
+        [dir="rtl"] .trending-item {
+            flex-direction: row-reverse;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="container header-grid">
+            <div class="header-logo">
+                <a href="index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24">
+                        <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                    </svg><span>LeagueForge</span></a>
+            </div>
+            <nav class="nav-center" id="main-nav">
+                <div class="nav-dropdown">
+                    <a class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="index.html" class="dropdown-item">Home V1</a>
+                        <a href="home-v2.html" class="dropdown-item">Home V2</a>
+                    </div>
+                </div>
+                <a href="engine.html" class="nav-link ">Engine</a>
+                <a href="features.html" class="nav-link ">Features</a>
+                <a href="pricing.html" class="nav-link ">Pricing</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="about.html" class="nav-link ">About Us</a>
+                <a href="contact.html" class="nav-link ">Contact Us</a>
+                <a href="login.html" class="btn btn-sm btn-primary mobile-cta" style="display: none;">Get Started</a>
+            </nav>
+            <div class="nav-actions-right">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                <a href="login.html" class="btn btn-sm btn-primary header-cta">Get Started</a>
+                <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. INTEGRATED HERO (DARK) -->
+        <section class="premium-hero">
+            <div class="hero-mesh"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-tag">Executive Strategy</span>
+                    <h1>The Architecture of Operational Excellence</h1>
+                    <p>A deep dive into how modern league organizers deploy real-time data layers to manage
+                        million-dollar ecosystems with zero down-time.</p>
+                    <a href="article-real-time-scoring.html" class="hero-button">Read Full Insight</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Transition -->
+        <div class="section-separator v-dark-to-light"></div>
+
+        <!-- 2. TRENDING STRIP (LIGHT) -->
+        <section class="trending-row">
+            <div class="container">
+                <span class="section-label">Recently Published Intelligence</span>
+                <div class="trending-list">
+                    <a href="article-real-time-scoring.html" class="trending-item">
+                        <img src="../blog/Real-Time Scoring Protocols.webp" class="trending-image" alt="Article">
+                        <div class="trending-copy">
+                            <h4>Real-Time Scoring Protocols</h4>
+                            <span>Engineering • 5 min read</span>
+                        </div>
+                    </a>
+                    <a href="article-scaling-neighborhood-leagues.html" class="trending-item">
+                        <img src="../blog/Scaling Neighborhood Leagues.webp" class="trending-image" alt="Article">
+                        <div class="trending-copy">
+                            <h4>Scaling Neighborhood Leagues</h4>
+                            <span>Expansion • 8 min read</span>
+                        </div>
+                    </a>
+                    <a href="article-bracket-ux.html" class="trending-item">
+                        <img src="../blog/High-Intensity Bracket UX.jpg" class="trending-image" alt="Article">
+                        <div class="trending-copy">
+                            <h4>High-Intensity Bracket UX</h4>
+                            <span>Design • 4 min read</span>
+                        </div>
+                    </a>
+                    <a href="article-real-time-validation.html" class="trending-item">
+                        <img src="../blog/The Global Standard for Real-Time Validation.webp" class="trending-image"
+                            alt="Article">
+                        <div class="trending-copy">
+                            <h4>Real-Time Validation Standards</h4>
+                            <span>Data Ops • 10 min read</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.5 POPULAR INTELLIGENCE -->
+        <section class="popular-section reveal-on-scroll">
+            <div class="container">
+                <span class="section-label">Popular Intelligence</span>
+                <div class="popular-grid">
+                    <!-- Item 1 -->
+                    <a href="article-real-time-validation.html" class="popular-item">
+                        <div class="popular-rank">01</div>
+                        <div class="popular-body">
+                            <h4>The Global Standard for Real-Time Validation</h4>
+                            <p>How top-tier leagues eliminate 99.9% of human error in field capture.</p>
+                            <div class="popular-meta"><span class="pop-cat">Data Ops</span> • 6 min read</div>
+                        </div>
+                    </a>
+                    <!-- Item 2 -->
+                    <a href="article-digital-monetization.html" class="popular-item">
+                        <div class="popular-rank">02</div>
+                        <div class="popular-body">
+                            <h4>Monetizing Digital Engagement</h4>
+                            <p>Transforming passive viewership into active recurring revenue streams.</p>
+                            <div class="popular-meta"><span class="pop-cat">Strategy</span> • 12 min read</div>
+                        </div>
+                    </a>
+                    <!-- Item 3 -->
+                    <a href="article-api-architecture.html" class="popular-item">
+                        <div class="popular-rank">03</div>
+                        <div class="popular-body">
+                            <h4>API-First Architecture at Scale</h4>
+                            <p>Building resilient synchronization protocols for high-latency environments.</p>
+                            <div class="popular-meta"><span class="pop-cat">Tech</span> • 15 min read</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.7 AREAS OF INTELLIGENCE -->
+        <section class="areas-section reveal-on-scroll">
+            <div class="container">
+                <span class="section-label">Areas of Intelligence</span>
+                <div class="areas-grid">
+                    <div class="area-card">
+                        <h4>Operational Strategy</h4>
+                        <p>Frameworks for high-scale league management and global governance.</p>
+                    </div>
+                    <div class="area-card">
+                        <h4>Data Engineering</h4>
+                        <p>Optimizing real-time scoring and field-to-cloud synchronization loops.</p>
+                    </div>
+                    <div class="area-card">
+                        <h4>Growth Strategies</h4>
+                        <p>Unlocking recurring revenue streams through digital engagement models.</p>
+                    </div>
+                    <div class="area-card">
+                        <h4>System Resilience</h4>
+                        <p>Ensuring data security, high availability, and global compliance.</p>
+                    </div>
+                    <div class="area-card">
+                        <h4>Experience Design</h4>
+                        <p>UX research into athlete retention and high-intensity bracket visualization.</p>
+                    </div>
+                    <div class="area-card">
+                        <h4>Hybrid Innovation</h4>
+                        <p>Bridging the gap between physical field execution and digital overlays.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CATEGORY FILTER (LIGHT STICKY) -->
+        <div class="filter-sticky">
+            <div class="container">
+                <div class="filter-tray" id="filter-tray">
+                    <div class="filter-underline" id="filter-underline"></div>
+                    <button class="filter-btn active" data-category="all">All Intelligence</button>
+                    <button class="filter-btn" data-category="strategy">Strategy</button>
+                    <button class="filter-btn" data-category="tech">Technology</button>
+                    <button class="filter-btn" data-category="growth">Growth</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. FLUID ARTICLE GRID (LIGHT) -->
+        <section class="journal-grid-section">
+            <div class="container">
+                <div class="journal-grid">
+                    <!-- Article 1 -->
+                    <a href="javascript:void(0)" class="journal-card reveal-on-scroll" data-category="tech"
+                        style="cursor: default;">
+                        <div class="card-header-v">
+                            <img src="../assets/images/blog/BuildingMultiRegionSyncingProtocol.png"
+                                alt="Multi-Region Syncing">
+                        </div>
+                        <div class="card-body-v">
+                            <h3>Building Multi-Region Syncing Protocols</h3>
+                            <p>An engineering view on how to keep standings and scores consistent across multiple
+                                geographical locations.</p>
+                        </div>
+                    </a>
+                    <!-- Article 2 -->
+                    <a href="javascript:void(0)" class="journal-card reveal-on-scroll" data-category="strategy"
+                        style="cursor: default;">
+                        <div class="card-header-v">
+                            <img src="../assets/images/blog/HighTierGovernance.webp" alt="Governance and Transparency">
+                        </div>
+                        <div class="card-body-v">
+                            <h3>High-Tier Governance for Private Leagues</h3>
+                            <p>Establishing digital frameworks that allow for scaled transparency and stakeholder
+                                reporting.</p>
+                        </div>
+                    </a>
+                    <!-- Article 3 -->
+                    <a href="javascript:void(0)" class="journal-card reveal-on-scroll" data-category="growth"
+                        style="cursor: default;">
+                        <div class="card-header-v">
+                            <img src="../assets/images/blog/SustainableExpansion.webp" alt="Sustainable Expansion">
+                        </div>
+                        <div class="card-body-v">
+                            <h3>Sustainable Expansion for Sports Academies</h3>
+                            <p>Moving from one-off enrollment peaks to a recurring participation model using digital
+                                engagement tools.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Transition -->
+        <div class="section-separator v-light-to-dark"></div>
+
+        <!-- 5. REDESIGNED FEATURED BREAKOUT (DARK) -->
+        <section class="featured-breakout">
+            <div class="container">
+                <div class="breakout-grid reveal-on-scroll">
+                    <div class="breakout-visual">
+                        <div class="breakout-badge">Case Study</div>
+                        <img src="../blog/Hybrid Performance Ecosystems.webp" alt="Strategic Visualization"
+                            onerror="this.src='https://placehold.co/1200x800/0f172a/ffffff?text=Operational+Flow'">
+                    </div>
+                    <div class="breakout-info">
+                        <div class="connector-line"></div>
+                        <h2>Hybrid Performance Ecosystems</h2>
+                        <p>Discover how LeagueForge is dismantling the barriers between physical field execution and
+                            digital oversight, creating a seamless stream of intelligence for global tournament
+                            directors.</p>
+                        <a href="case-study-hybrid-performance.html" class="hero-button">Explore the Report</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. NEWSLETTER (BRAND ACCENT) -->
+        <section class="newsletter-fluid">
+            <div class="container">
+                <div class="newsletter-brand-card reveal-on-scroll">
+                    <h2>Stay Ahead of the Curve</h2>
+                    <p>
+                        Join the inner circle of 2,500+ global organizers receiving our weekly breakdown of sports tech
+                        and operational innovation.</p>
+                    <form class="newsletter-form-v" id="newsletter-form">
+                        <input type="email" class="newsletter-input-v" placeholder="Enter your work email" required>
+                        <button type="submit" class="newsletter-btn-v">Subscribe Free</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+                <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-main-grid">
+                <!-- Column 1: Branding -->
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                            <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                        </svg>
+                        <span>LeagueForge</span>
+                    </a>
+                    <p>High-performance sports management infrastructure for professional leagues, academies, and competitive organizations. We provide the technology that powers the next generation of global sports competition.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="GitHub">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Platform -->
+                <div class="footer-nav-column">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home V1</a></li>
+                        <li><a href="home-v2.html">Home V2</a></li>
+                        <li><a href="engine.html">Engine</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company & Account -->
+                <div class="footer-nav-column">
+                    <div class="footer-section-group">
+                        <div class="footer-sub-section">
+                            <h4 class="footer-heading">Company</h4>
+                            <ul class="footer-links">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-sub-section">
+                            <h4 class="footer-heading">Account</h4>
+                            <ul class="footer-links">
+                                <li><a href="dashboard-user.html">User Dashboard</a></li>
+                                <li><a href="dashboard-admin.html">Admin Dashboard</a></li>
+                                <li><a href="404.html">404 Page</a></li>
+                                <li><a href="coming-soon.html">Coming Soon</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Informed -->
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Stay Informed</h4>
+                    <div class="footer-newsletter-card">
+                        <p>Subscribe to our newsletter for platform updates and sports tech insights.</p>
+                        <form class="footer-newsletter-form" id="footer-newsletter-form">
+                            <input type="email" placeholder="Email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                        <span class="footer-tagline">Your data is secure. No spam, only industry insights.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 LeagueForge. Engineered for Excellence.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Refined Underline Filter Indicator ---
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const underline = document.getElementById('filter-underline');
+            const articleCards = document.querySelectorAll('.journal-card');
+
+            function moveUnderline(target) {
+                underline.style.width = target.offsetWidth + 'px';
+                underline.style.left = target.offsetLeft + 'px';
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    moveUnderline(btn);
+
+                    // Filter Logic
+                    const cat = btn.getAttribute('data-category');
+                    articleCards.forEach(card => {
+                        const cardCat = card.getAttribute('data-category');
+                        if (cat === 'all' || cardCat === cat) {
+                            card.style.display = 'flex';
+                            setTimeout(() => card.classList.add('revealed'), 10);
+                        } else {
+                            card.classList.remove('revealed');
+                            setTimeout(() => card.style.display = 'none', 400);
+                        }
+                    });
+                });
+            });
+
+            // Initial Position
+            if (filterBtns.length > 0) moveUnderline(filterBtns[0]);
+
+            // Resize sync
+            window.addEventListener('resize', () => {
+                const active = document.querySelector('.filter-btn.active');
+                if (active) moveUnderline(active);
+            });
+
+            // --- Scroll Reveal Staggered ---
+            const revealOptions = { threshold: 0.1 };
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('revealed');
+                        }, index * 80);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+            // Newsletter Simulation
+            const form = document.getElementById('newsletter-form');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button');
+                    btn.textContent = 'Welcome!';
+                    btn.style.background = '#10b981';
+                    form.reset();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

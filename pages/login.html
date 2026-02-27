@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Log in or sign up for LeagueForge — the ultimate sports league management platform.">
+    <title>Login — LeagueForge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body>
+
+    <div class="auth-page">
+        <div class="auth-card">
+            <a href="index.html" class="auth-back-link"><span class="back-arrow">←</span> Back to Home</a>
+            <a href="index.html" class="logo flex-center mb-lg"><svg class="logo-icon-svg" viewBox="0 0 24 24">
+                    <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                </svg><span>LeagueForge</span></a>
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Log in to manage your leagues</p>
+
+            <form id="login-form" action="#" method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <input class="form-input" type="email" id="login-email" name="email" placeholder="you@example.com"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input class="form-input" type="password" id="login-password" name="password" placeholder="••••••••"
+                        required>
+                </div>
+                <div class="flex-between mb-lg">
+                    <label class="form-checkbox">
+                        <input type="checkbox" id="remember-me"> Remember me
+                    </label>
+                    <a href="#"
+                        style="font-size: var(--font-size-sm); color: var(--color-primary); font-weight: var(--font-weight-medium);">Forgot
+                        password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Log In</button>
+            </form>
+
+            <div class="auth-divider">or continue with</div>
+
+            <div class="grid grid-2" style="gap: var(--spacing-sm);">
+                <button class="btn btn-secondary btn-sm">Google</button>
+                <button class="btn btn-secondary btn-sm">GitHub</button>
+            </div>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="#">Sign up free</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LeagueForge Installation Guide — Get up and running quickly.">
+    <title>Installation — LeagueForge Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body>
+
+                                                    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="container header-grid">
+            <div class="header-logo">
+                <a href="../pages/index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span>LeagueForge</span></a>
+            </div>
+            <nav class="nav-center" id="main-nav">
+                <div class="nav-dropdown">
+                    <a class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="../pages/index.html" class="dropdown-item">Home V1</a>
+                        <a href="../pages/home-v2.html" class="dropdown-item">Home V2</a>
+                    </div>
+                </div>
+                <a href="../pages/engine.html" class="nav-link ">Engine</a>
+                <a href="../pages/features.html" class="nav-link ">Features</a>
+                <a href="../pages/pricing.html" class="nav-link ">Pricing</a>
+                <a href="../pages/blog.html" class="nav-link ">Blog</a>
+                <a href="../pages/about.html" class="nav-link ">About Us</a>
+                <a href="../pages/contact.html" class="nav-link ">Contact Us</a>
+                <a href="../pages/login.html" class="btn btn-sm btn-primary mobile-cta" style="display: none;">Get Started</a>
+            </nav>
+            <div class="nav-actions-right">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                <a href="../pages/login.html" class="btn btn-sm btn-primary header-cta">Get Started</a>
+                <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DOCS LAYOUT -->
+    <div class="docs-layout">
+        <aside class="docs-sidebar">
+            <a href="installation.html" class="active">Installation</a>
+            <a href="customization.html">Customization</a>
+            <a href="structure-explained.html">Structure</a>
+            <a href="changelog.html">Changelog</a>
+        </aside>
+
+        <div class="docs-content">
+            <h1>Installation</h1>
+            <p>Get LeagueForge up and running in your local environment in just a few steps.</p>
+
+            <h2>Requirements</h2>
+            <ul>
+                <li>A modern web browser (Chrome, Firefox, Safari, Edge)</li>
+                <li>A local web server (optional, for best results use <code>Live Server</code> in VS Code)</li>
+                <li>No build tools, frameworks, or package managers required</li>
+            </ul>
+
+            <h2>Quick Start</h2>
+            <h3>1. Download or Clone</h3>
+            <p>Download the ZIP file from your purchase, or clone the repository:</p>
+            <pre><code>git clone https://github.com/your-org/leagueforge.git
+cd leagueforge</code></pre>
+
+            <h3>2. Open in Browser</h3>
+            <p>Open <code>pages/index.html</code> in your browser to view the home page. For best results, use a local
+                server:</p>
+            <pre><code># Using VS Code Live Server
+# Right-click index.html → "Open with Live Server"
+
+# Or use any static server
+npx serve .</code></pre>
+
+            <h3>3. Explore the Template</h3>
+            <p>Navigate between pages using the header navigation. All pages are linked with clean relative paths.</p>
+
+            <h2>File Structure Overview</h2>
+            <pre><code>leagueforge/
+├── assets/
+│   ├── css/          ← Stylesheets
+│   ├── js/           ← JavaScript files
+│   ├── images/       ← Image assets
+│   └── fonts/        ← Custom fonts
+├── pages/            ← All HTML pages
+├── documentation/    ← These docs
+├── sitemap.xml
+└── README.md</code></pre>
+
+            <h2>Next Steps</h2>
+            <p>Once installed, check the <a href="customization.html">Customization Guide</a> to learn how to adapt
+                LeagueForge to your brand.</p>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

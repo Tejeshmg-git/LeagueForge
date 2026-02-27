@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LeagueForge Changelog — Version history and release notes.">
+    <title>Changelog — LeagueForge Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="../pages/index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span>LeagueForge</span></a>
+            <nav class="nav" id="main-nav">
+                <a href="../pages/index.html" class="nav-link">Home</a>
+                <a href="installation.html" class="nav-link active">Docs</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+            </div>
+            <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="docs-sidebar">
+            <a href="installation.html">Installation</a>
+            <a href="customization.html">Customization</a>
+            <a href="structure-explained.html">Structure</a>
+            <a href="changelog.html" class="active">Changelog</a>
+        </aside>
+
+        <div class="docs-content">
+            <h1>Changelog</h1>
+            <p>All notable changes to LeagueForge are documented here.</p>
+
+            <h2>v1.0.0 — February 25, 2026</h2>
+            <p><span class="badge badge-success">Initial Release</span></p>
+            <h3>Features</h3>
+            <ul>
+                <li>11 HTML pages: Home V1, Home V2, Features, Pricing, About, Contact, Login, User Dashboard, Admin
+                    Dashboard, 404, Coming Soon</li>
+                <li>Complete CSS design system with custom properties</li>
+                <li>Dark mode support via toggle (localStorage persisted)</li>
+                <li>RTL layout support via toggle (localStorage persisted)</li>
+                <li>Responsive design across 4 breakpoints (1024px, 768px, 576px, 480px)</li>
+                <li>User dashboard with 8 sections: Overview, My Teams, My Leagues, Schedule, Leaderboard, My Stats,
+                    Notifications, Settings</li>
+                <li>Admin dashboard with 9 sections: Overview, Manage Leagues, Manage Teams, Manage Players, Scheduling,
+                    Analytics, Reports, User Accounts, Settings</li>
+                <li>Sport selection tabs with dynamic stat updates (Football, Cricket, Basketball)</li>
+                <li>4 documentation pages: Installation, Customization, Structure, Changelog</li>
+                <li>SEO-ready with meta descriptions, semantic HTML, and sitemap.xml</li>
+            </ul>
+
+            <h3>CSS Architecture</h3>
+            <ul>
+                <li>style.css — Main styles with 100+ CSS custom properties</li>
+                <li>dark-mode.css — Dark theme overrides only</li>
+                <li>rtl.css — RTL layout adjustments only</li>
+                <li>responsive.css — Media queries only</li>
+            </ul>
+
+            <h3>JavaScript Architecture</h3>
+            <ul>
+                <li>main.js — Global logic (theme, RTL, header, mobile nav)</li>
+                <li>dashboard.js — Dashboard-only logic (sidebar nav, section switching, sport tabs)</li>
+                <li>Zero inline scripts across all HTML files</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

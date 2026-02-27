@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="LeagueForge Customization Guide — Learn how to customize colors, typography, and components.">
+    <title>Customization — LeagueForge Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="../pages/index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span>LeagueForge</span></a>
+            <nav class="nav" id="main-nav">
+                <a href="../pages/index.html" class="nav-link">Home</a>
+                <a href="installation.html" class="nav-link active">Docs</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+            </div>
+            <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="docs-sidebar">
+            <a href="installation.html">Installation</a>
+            <a href="customization.html" class="active">Customization</a>
+            <a href="structure-explained.html">Structure</a>
+            <a href="changelog.html">Changelog</a>
+        </aside>
+
+        <div class="docs-content">
+            <h1>Customization</h1>
+            <p>LeagueForge is built with CSS custom properties (variables), making it easy to customize every aspect of
+                the design.</p>
+
+            <h2>Changing Colors</h2>
+            <p>All colors are defined in <code>assets/css/style.css</code> under the <code>:root</code> selector. To
+                change the primary brand color:</p>
+            <pre><code>:root {
+  --color-primary: #4F46E5;       /* Change this */
+  --color-primary-light: #6366F1; /* Lighter variant */
+  --color-primary-dark: #4338CA;  /* Darker variant */
+}</code></pre>
+
+            <h2>Changing Typography</h2>
+            <p>The default font is <strong>Inter</strong> from Google Fonts. To use a different font:</p>
+            <pre><code>/* 1. Update the Google Fonts link in your HTML &lt;head&gt; */
+/* 2. Update the CSS variable: */
+:root {
+  --font-family: 'Your Font', sans-serif;
+}</code></pre>
+
+            <h2>Dark Mode</h2>
+            <p>Dark mode colors are in <code>assets/css/dark-mode.css</code>. They override the <code>:root</code>
+                variables when <code>[data-theme="dark"]</code> is applied to the <code>&lt;html&gt;</code> element.</p>
+            <pre><code>[data-theme="dark"] {
+  --bg-body: #0F172A;
+  --bg-surface: #1E293B;
+  --text-primary: #F1F5F9;
+  /* ... more overrides */
+}</code></pre>
+
+            <h2>RTL Support</h2>
+            <p>RTL layout adjustments are in <code>assets/css/rtl.css</code>. They activate when <code>dir="rtl"</code>
+                is set on the <code>&lt;html&gt;</code> element. The RTL toggle button handles this automatically.</p>
+
+            <h2>Responsive Breakpoints</h2>
+            <p>All media queries are in <code>assets/css/responsive.css</code>. The default breakpoints are:</p>
+            <ul>
+                <li><strong>Tablet:</strong> ≤1024px</li>
+                <li><strong>Mobile Large:</strong> ≤768px</li>
+                <li><strong>Mobile:</strong> ≤576px</li>
+                <li><strong>Mobile Small:</strong> ≤480px</li>
+            </ul>
+
+            <h2>Adding New Components</h2>
+            <p>When adding new components, follow the existing pattern:</p>
+            <pre><code>/* 1. Use existing CSS variables for consistency */
+.my-component {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-base);
+}
+
+/* 2. Add dark mode overrides if needed */
+[data-theme="dark"] .my-component {
+  /* dark-specific styles */
+}
+
+/* 3. Add RTL overrides if needed */
+[dir="rtl"] .my-component {
+  /* RTL-specific styles */
+}
+
+/* 4. Add responsive rules */
+@media (max-width: 768px) {
+  .my-component {
+    /* mobile adjustments */
+  }
+}</code></pre>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

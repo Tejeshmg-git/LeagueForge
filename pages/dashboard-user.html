@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LeagueForge User Dashboard — Manage your teams, leagues, and player profile.">
+    <title>Dashboard — LeagueForge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <a href="index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24">
+                        <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                    </svg><span>LeagueForge</span></a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Main</div>
+                <a href="#" class="sidebar-link active" data-section="section-overview">
+                    <span class="icon">📊</span> Overview
+                </a>
+                <a href="#" class="sidebar-link" data-section="section-my-teams">
+                    <span class="icon">👥</span> My Teams
+                </a>
+                <a href="#" class="sidebar-link" data-section="section-my-leagues">
+                    <span class="icon">🏆</span> My Leagues
+                </a>
+                <a href="#" class="sidebar-link" data-section="section-schedule">
+                    <span class="icon">📅</span> Schedule
+                </a>
+
+                <div class="sidebar-section-title">Stats</div>
+                <a href="#" class="sidebar-link" data-section="section-leaderboard">
+                    <span class="icon">🏅</span> Leaderboard
+                </a>
+                <a href="#" class="sidebar-link" data-section="section-stats">
+                    <span class="icon">📈</span> My Stats
+                </a>
+
+                <div class="sidebar-section-title">Account</div>
+                <a href="#" class="sidebar-link" data-section="section-notifications">
+                    <span class="icon">🔔</span> Notifications
+                </a>
+                <a href="#" class="sidebar-link" data-section="section-settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+                <a href="login.html" class="sidebar-link" id="logout-btn">
+                    <span class="icon">🚪</span> Log Out
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="dashboard-main">
+
+            <!-- Top bar -->
+            <div class="dashboard-header">
+                <div class="flex" style="gap: var(--spacing-md);">
+                    <button class="btn btn-icon btn-ghost" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+                    <h1 class="dashboard-title">Dashboard</h1>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                    <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                </div>
+            </div>
+
+            <!-- ===== OVERVIEW SECTION ===== -->
+            <div class="dashboard-section" id="section-overview">
+                <!-- Sport Tabs -->
+                <div class="tabs mb-xl">
+                    <button class="tab sport-tab active" data-sport="football">⚽ Football</button>
+                    <button class="tab sport-tab" data-sport="cricket">🏏 Cricket</button>
+                    <button class="tab sport-tab" data-sport="basketball">🏀 Basketball</button>
+                </div>
+
+                <div class="grid grid-4 mb-xl">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(79,70,229,.1); color: var(--color-primary);">👥
+                        </div>
+                        <div class="stat-value" id="stat-teams">24</div>
+                        <div class="stat-label">Total Teams</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16,185,129,.1); color: var(--color-success);">🏆
+                        </div>
+                        <div class="stat-value" id="stat-leagues">6</div>
+                        <div class="stat-label">Total Leagues</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245,158,11,.1); color: var(--color-warning);">🏃
+                        </div>
+                        <div class="stat-value" id="stat-players">480</div>
+                        <div class="stat-label">Total Players</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(239,68,68,.1); color: var(--color-error);">⭐
+                        </div>
+                        <div class="stat-value" id="stat-points">1240</div>
+                        <div class="stat-label">Total Points</div>
+                    </div>
+                </div>
+
+                <!-- Recent Matches -->
+                <div class="card">
+                    <h3 class="mb-lg">Recent Matches</h3>
+                    <div class="table-wrapper">
+                        <table class="table table-responsive">
+                            <thead>
+                                <tr>
+                                    <th>Match</th>
+                                    <th>League</th>
+                                    <th>Date</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Match">Team Alpha vs Team Beta</td>
+                                    <td data-label="League">Premier League</td>
+                                    <td data-label="Date">Feb 20, 2026</td>
+                                    <td data-label="Score">3 – 1</td>
+                                    <td data-label="Status"><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Match">Team Gamma vs Team Delta</td>
+                                    <td data-label="League">Division A</td>
+                                    <td data-label="Date">Feb 22, 2026</td>
+                                    <td data-label="Score">2 – 2</td>
+                                    <td data-label="Status"><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Match">Team Alpha vs Team Gamma</td>
+                                    <td data-label="League">Premier League</td>
+                                    <td data-label="Date">Feb 27, 2026</td>
+                                    <td data-label="Score">— – —</td>
+                                    <td data-label="Status"><span class="badge badge-warning">Upcoming</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MY TEAMS SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-my-teams">
+                <h2 class="mb-lg">My Teams</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h4>⚽ Team Alpha</h4>
+                        <p class="card-text mt-sm">Premier League · 18 players</p>
+                        <span class="badge badge-success mt-md">Active</span>
+                    </div>
+                    <div class="card">
+                        <h4>🏏 Chennai Strikers</h4>
+                        <p class="card-text mt-sm">Cricket Division A · 15 players</p>
+                        <span class="badge badge-success mt-md">Active</span>
+                    </div>
+                    <div class="card">
+                        <h4>🏀 Court Kings</h4>
+                        <p class="card-text mt-sm">Basketball Open · 12 players</p>
+                        <span class="badge badge-warning mt-md">Pending</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MY LEAGUES SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-my-leagues">
+                <h2 class="mb-lg">My Leagues</h2>
+                <div class="table-wrapper">
+                    <table class="table table-responsive">
+                        <thead>
+                            <tr>
+                                <th>League</th>
+                                <th>Sport</th>
+                                <th>Teams</th>
+                                <th>Status</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="League">Premier League</td>
+                                <td data-label="Sport">Football</td>
+                                <td data-label="Teams">12</td>
+                                <td data-label="Status"><span class="badge badge-success">Active</span></td>
+                                <td data-label="Role">Player</td>
+                            </tr>
+                            <tr>
+                                <td data-label="League">Division A</td>
+                                <td data-label="Sport">Cricket</td>
+                                <td data-label="Teams">8</td>
+                                <td data-label="Status"><span class="badge badge-success">Active</span></td>
+                                <td data-label="Role">Captain</td>
+                            </tr>
+                            <tr>
+                                <td data-label="League">Basketball Open</td>
+                                <td data-label="Sport">Basketball</td>
+                                <td data-label="Teams">10</td>
+                                <td data-label="Status"><span class="badge badge-primary">Registration</span></td>
+                                <td data-label="Role">Player</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== SCHEDULE SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-schedule">
+                <h2 class="mb-lg">Upcoming Schedule</h2>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <span class="badge badge-primary mb-sm">Feb 27, 2026</span>
+                        <h4 class="mt-sm">Team Alpha vs Team Gamma</h4>
+                        <p class="card-text mt-sm">Premier League · Venue: Central Stadium · 4:00 PM</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-primary mb-sm">Mar 2, 2026</span>
+                        <h4 class="mt-sm">Chennai Strikers vs Mumbai Mavericks</h4>
+                        <p class="card-text mt-sm">Cricket Division A · Venue: Oval Ground · 10:00 AM</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-primary mb-sm">Mar 5, 2026</span>
+                        <h4 class="mt-sm">Court Kings vs Net Blazers</h4>
+                        <p class="card-text mt-sm">Basketball Open · Venue: City Arena · 6:30 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== LEADERBOARD SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-leaderboard">
+                <h2 class="mb-lg">Leaderboard</h2>
+                <div class="table-wrapper">
+                    <table class="table table-responsive">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Team</th>
+                                <th>W</th>
+                                <th>D</th>
+                                <th>L</th>
+                                <th>Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="#">1</td>
+                                <td data-label="Team">Team Alpha</td>
+                                <td data-label="W">10</td>
+                                <td data-label="D">2</td>
+                                <td data-label="L">1</td>
+                                <td data-label="Pts">32</td>
+                            </tr>
+                            <tr>
+                                <td data-label="#">2</td>
+                                <td data-label="Team">Team Beta</td>
+                                <td data-label="W">9</td>
+                                <td data-label="D">3</td>
+                                <td data-label="L">1</td>
+                                <td data-label="Pts">30</td>
+                            </tr>
+                            <tr>
+                                <td data-label="#">3</td>
+                                <td data-label="Team">Team Gamma</td>
+                                <td data-label="W">8</td>
+                                <td data-label="D">2</td>
+                                <td data-label="L">3</td>
+                                <td data-label="Pts">26</td>
+                            </tr>
+                            <tr>
+                                <td data-label="#">4</td>
+                                <td data-label="Team">Team Delta</td>
+                                <td data-label="W">6</td>
+                                <td data-label="D">4</td>
+                                <td data-label="L">3</td>
+                                <td data-label="Pts">22</td>
+                            </tr>
+                            <tr>
+                                <td data-label="#">5</td>
+                                <td data-label="Team">Team Epsilon</td>
+                                <td data-label="W">5</td>
+                                <td data-label="D">3</td>
+                                <td data-label="L">5</td>
+                                <td data-label="Pts">18</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== MY STATS SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-stats">
+                <h2 class="mb-lg">My Stats</h2>
+                <div class="grid grid-4 mb-xl">
+                    <div class="stat-card">
+                        <div class="stat-value">47</div>
+                        <div class="stat-label">Matches Played</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Goals Scored</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Assists</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.2</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== NOTIFICATIONS SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-notifications">
+                <h2 class="mb-lg">Notifications</h2>
+                <div class="alert alert-info">🔔 Your match vs Team Gamma is in 2 days. Don't forget to confirm
+                    attendance.</div>
+                <div class="alert alert-success">✅ Match result: Team Alpha 3 – 1 Team Beta has been confirmed.</div>
+                <div class="alert alert-warning">⚠️ Registration for Basketball Open closes on Mar 1, 2026.</div>
+            </div>
+
+            <!-- ===== SETTINGS SECTION ===== -->
+            <div class="dashboard-section hidden" id="section-settings">
+                <h2 class="mb-lg">Settings</h2>
+                <div class="card" style="max-width: 600px; padding: var(--spacing-2xl);">
+                    <h3 class="mb-lg">Profile Settings</h3>
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label class="form-label" for="setting-name">Display Name</label>
+                            <input class="form-input" type="text" id="setting-name" value="Alex Rivera">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="setting-email">Email</label>
+                            <input class="form-input" type="email" id="setting-email" value="alex@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="setting-sport">Preferred Sport</label>
+                            <select class="form-input" id="setting-sport">
+                                <option>Football</option>
+                                <option>Cricket</option>
+                                <option>Basketball</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+
+</html>

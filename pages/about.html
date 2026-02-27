@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About LeagueForge — Built for the future of competitive sports with automation-first architecture.">
+    <title>About Us — LeagueForge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+
+    <style>
+        /* Futuristic About Page Styles */
+        :root {
+            --glow-purple: rgba(124, 58, 237, 0.4);
+            --glow-blue: rgba(59, 130, 246, 0.4);
+            --neon-border: rgba(124, 58, 237, 0.15);
+        }
+
+        /* Split Layout Core */
+        .about-section {
+            padding: 120px 0;
+            overflow: hidden;
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 55fr 45fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        /* Alternating Sides */
+        @media (min-width: 993px) {
+            .split-grid.flip {
+                grid-template-columns: 45fr 55fr;
+            }
+
+            .split-grid.flip .about-content {
+                order: 2;
+            }
+
+            .split-grid.flip .about-image {
+                order: 1;
+            }
+        }
+
+        .about-content {
+            z-index: 2;
+        }
+
+        /* Image Control */
+        .about-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 28px;
+            display: block;
+            box-shadow: var(--shadow-xl);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .diagram-image img {
+            object-fit: contain;
+            max-height: 520px;
+            box-shadow: none;
+        }
+
+        .about-image:hover img {
+            transform: translateY(-8px);
+        }
+
+        /* Section Specific Styles */
+        .bg-vision-gradient {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0) 0%, rgba(79, 70, 229, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
+            padding: 140px 0;
+        }
+
+        [data-theme="dark"] .bg-vision-gradient {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0) 0%, rgba(124, 58, 237, 0.08) 50%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .arch-panel-container {
+            background: rgba(79, 70, 229, 0.03);
+            border: 1px solid var(--neon-border);
+            border-radius: 48px;
+            padding: 80px;
+            margin: 40px 0;
+        }
+
+        [data-theme="dark"] .arch-panel-container {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .arch-image-fix img {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .philosophy-image-wrap img {
+            box-shadow: 0 40px 80px rgba(79, 70, 229, 0.3);
+            transform: translateY(-10px);
+        }
+
+        .philosophy-image-glow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 90%;
+            background: radial-gradient(circle, var(--glow-purple), transparent 70%);
+            z-index: -1;
+            filter: blur(50px);
+            opacity: 0.5;
+        }
+
+        /* Existing Utility Styles */
+        .about-glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--neon-border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-glass-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 20px var(--glow-purple);
+        }
+
+        .section-tag,
+        .section-label {
+            display: inline-block;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-primary);
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        .hero-glow-bg {
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.05) 0%, transparent 70%);
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse-icon {
+            animation: pulseIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseIcon {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+                filter: drop-shadow(0 0 8px var(--color-primary));
+            }
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .final-cta-grad {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.9) 0%, rgba(124, 58, 237, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Timeline Styles */
+        .timeline-container {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .milestone-card {
+            z-index: 1;
+            padding: 32px !important;
+            height: 100%;
+        }
+
+        .milestone-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .milestone-card.active {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 20px var(--glow-purple);
+        }
+
+        /* Mobile & RTL */
+        @media (max-width: 992px) {
+            .split-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                text-align: center;
+            }
+
+            .about-section {
+                padding: 80px 0;
+            }
+
+            .arch-panel-container {
+                padding: 40px 24px;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+        }
+
+        [dir="rtl"] .split-grid {
+            text-align: right;
+        }
+
+        @media (max-width: 992px) {
+            [dir="rtl"] .split-grid {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .final-cta-grad {
+                padding: 60px 24px !important;
+            }
+
+            .final-cta-grad h2 {
+                font-size: 2.2rem !important;
+            }
+
+            .final-cta-grad p {
+                font-size: 1.1rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="container header-grid">
+            <div class="header-logo">
+                <a href="index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24">
+                        <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                    </svg><span>LeagueForge</span></a>
+            </div>
+            <nav class="nav-center" id="main-nav">
+                <div class="nav-dropdown">
+                    <a class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="index.html" class="dropdown-item">Home V1</a>
+                        <a href="home-v2.html" class="dropdown-item">Home V2</a>
+                    </div>
+                </div>
+                <a href="engine.html" class="nav-link ">Engine</a>
+                <a href="features.html" class="nav-link ">Features</a>
+                <a href="pricing.html" class="nav-link ">Pricing</a>
+                <a href="blog.html" class="nav-link ">Blog</a>
+                <a href="about.html" class="nav-link active">About Us</a>
+                <a href="contact.html" class="nav-link ">Contact Us</a>
+                <a href="login.html" class="btn btn-sm btn-primary mobile-cta" style="display: none;">Get Started</a>
+            </nav>
+            <div class="nav-actions-right">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                <a href="login.html" class="btn btn-sm btn-primary header-cta">Get Started</a>
+                <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1️⃣ HERO SECTION -->
+    <section class="section hero-glow-bg text-center" style="padding: 140px 0 100px;">
+        <div class="container reveal-on-scroll">
+            <span class="section-tag">Since 2024</span>
+            <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 24px;">Built for the
+                <span class="text-gradient">Future</span> of Competitive Sports
+            </h1>
+            <p style="max-width: 700px; margin: 0 auto; font-size: 1.25rem;">We are re-engineering the competition
+                engine from the ground up to empower every league, from community grass-roots to enterprise-tier
+                organizations.</p>
+        </div>
+    </section>
+
+    <!-- 2️⃣ OUR MISSION -->
+    <section class="about-section">
+        <div class="container">
+            <div class="split-grid reveal-on-scroll">
+                <div class="about-content">
+                    <span class="section-label">Our Mission</span>
+                    <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">Democratizing Elite <span
+                            class="text-gradient">Infrastructure</span></h2>
+                    <div style="line-height: 1.8; font-size: 1.1rem;">
+                        <p style="margin-bottom: 24px;">Our mission is to provide every sports organizer with the same
+                            high-performance tools used by global professional leagues. We believe that technology
+                            should be the bridge that connects passion with professional execution.</p>
+                        <p>By removing technical barriers, we allow organizers to focus on what truly matters: growing
+                            their community and celebrating the spirit of competition.</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="../assets/images/about/MissionMockup.jpg" alt="Our Mission"
+                        onerror="this.src='https://placehold.co/800x600/4F46E5/FFF?text=Mission+Mockup'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ OUR VISION -->
+    <section class="about-section bg-vision-gradient">
+        <div class="container">
+            <div class="split-grid flip reveal-on-scroll">
+                <div class="about-content">
+                    <span class="section-label">Our Vision</span>
+                    <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">A Seamlessly <span
+                            class="text-gradient">Connected Ecosystem</span></h2>
+                    <div style="line-height: 1.8; font-size: 1.1rem;">
+                        <p style="margin-bottom: 24px;">We envision a world where every sports result is captured in
+                            real-time, every schedule is conflict-free, and every player has a professional digital
+                            legacy. LeagueForge aims to be the heartbeat of this global ecosystem.</p>
+                        <div
+                            style="width: 100px; height: 4px; background: linear-gradient(90deg, var(--color-primary), transparent); border-radius: 2px; margin-top: 40px;">
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="../assets/images/about/VisionMockup.jpg" alt="Our Vision"
+                        onerror="this.src='https://placehold.co/800x600/7C3AED/FFF?text=Vision+Mockup'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4️⃣ WHAT MAKES US DIFFERENT -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Platform DNA</span>
+                <h2>What Makes Us <span class="text-gradient">Different</span></h2>
+                <p>Engineered for stability, designed for speed.</p>
+            </div>
+            <div class="grid grid-2" style="gap: 32px;">
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;" class="pulse-icon">🤖</div>
+                    <h3>Automation-First Architecture</h3>
+                    <p>From standings adjustments to promotion/relegation logic, we've automated the tedious tasks that
+                        used to take hours.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;" class="pulse-icon">🧠</div>
+                    <h3>Multi-Sport Intelligence</h3>
+                    <p>Our engine understands the nuances of different sport formats, scoring systems, and tie-breaking
+                        rules natively.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;" class="pulse-icon">🚀</div>
+                    <h3>Enterprise-Grade Scaling</h3>
+                    <p>Whether you have 4 teams or 4,000, our cloud infrastructure scales dynamically to handle peak
+                        game-day loads.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;" class="pulse-icon">⚡</div>
+                    <h3>Real-Time Sync Engine</h3>
+                    <p>Proprietary data synchronization ensures that a score entered at the pitch is visible on the web
+                        in milliseconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ PLATFORM ARCHITECTURE SNAPSHOT -->
+    <section class="about-section">
+        <div class="container">
+            <div class="arch-panel-container reveal-on-scroll">
+                <div class="split-grid">
+                    <div class="about-content">
+                        <span class="section-label">System Design</span>
+                        <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">Platform <span
+                                class="text-gradient">Architecture</span> Snapshot</h2>
+                        <div style="line-height: 1.8; font-size: 1.1rem;">
+                            <p style="margin-bottom: 24px;">LeagueForge is powered by a modular core engine that
+                                orchestrates user profiles, team management, scheduling logic, and analytics in a
+                                unified workflow. Every action flows through a real-time data processing layer that
+                                ensures consistency and performance.</p>
+                            <p>Our layered architecture separates presentation, logic, and storage, allowing seamless
+                                scaling without disrupting league operations.</p>
+                        </div>
+                    </div>
+                    <div class="about-image diagram-image arch-image-fix">
+                        <img src="../assets/images/about/ArchitectureVisualization.jpg" alt="Platform Architecture"
+                            onerror="this.src='https://placehold.co/800x600/0F172A/FFF?text=Architecture+Visualization'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6️⃣ WHO WE SERVE -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Audience</span>
+                <h2>Who We <span class="text-gradient">Serve</span></h2>
+            </div>
+            <div class="grid grid-3" style="gap: 24px;">
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 16px;" class="floating-element">🏡</div>
+                    <h3>Community Organizers</h3>
+                    <p>Local neighborhood leagues and weekend tournaments needing professional structure.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 16px;" class="floating-element">🎓</div>
+                    <h3>Educational Institutions</h3>
+                    <p>Schools, colleges, and university athletic departments managing multi-sport intramurals.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 16px;" class="floating-element">🏢</div>
+                    <h3>Corporate Leagues</h3>
+                    <p>Enterprise social clubs and city-wide corporate games focusing on employee engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ CORE VALUES -->
+    <section class="section" style="background: rgba(124, 58, 237, 0.02);">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Principles</span>
+                <h2>Core <span class="text-gradient">Values</span></h2>
+            </div>
+            <div class="grid grid-4" style="gap: 20px;">
+                <div class="about-glass-card reveal-on-scroll" style="padding: 32px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 12px;">💎</div>
+                    <h4 style="margin-bottom: 8px;">Transparency</h4>
+                    <p style="font-size: 0.9rem;">Clean data and clear rules lead to fair competition for everyone.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll" style="padding: 32px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 12px;">📊</div>
+                    <h4 style="margin-bottom: 8px;">Performance</h4>
+                    <p style="font-size: 0.9rem;">Speed is a feature. We optimize for millisecond response times.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll" style="padding: 32px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 12px;">💡</div>
+                    <h4 style="margin-bottom: 8px;">Innovation</h4>
+                    <p style="font-size: 0.9rem;">Always pushing the boundaries of what sports software can do.</p>
+                </div>
+                <div class="about-glass-card reveal-on-scroll" style="padding: 32px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 12px;">🛡️</div>
+                    <h4 style="margin-bottom: 8px;">Reliability</h4>
+                    <p style="font-size: 0.9rem;">We are the backbone of your league. Uptime is our top priority.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9️⃣ OUR JOURNEY -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal-on-scroll">
+                <span class="section-tag">Evolution</span>
+                <h2>From Concept to <span class="text-gradient">Competitive Infrastructure</span></h2>
+            </div>
+            <div class="timeline-container reveal-on-scroll">
+                <div class="timeline-line"></div>
+                <div class="grid grid-4" style="gap: 24px;">
+                    <div class="about-glass-card milestone-card active">
+                        <div class="milestone-date">Phase 1</div>
+                        <h3>Concept & Research</h3>
+                        <p>Identifying the architecture gaps in traditional league management software.</p>
+                    </div>
+                    <div class="about-glass-card milestone-card active">
+                        <div class="milestone-date">Phase 2</div>
+                        <h3>Prototype Development</h3>
+                        <p>Building the core data engine and real-time synchronization protocols.</p>
+                    </div>
+                    <div class="about-glass-card milestone-card active">
+                        <div class="milestone-date">Phase 3</div>
+                        <h3>Automation Engine Launch</h3>
+                        <p>Deploying the first fully modular governance and automation layer.</p>
+                    </div>
+                    <div class="about-glass-card milestone-card active">
+                        <div class="milestone-date">Phase 4</div>
+                        <h3>Multi-Sport Expansion</h3>
+                        <p>Scaling the logic to support over 20+ diverse sports formats globally.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1️⃣0️⃣ TECHNOLOGY & PHILOSOPHY -->
+    <section class="about-section">
+        <div class="container">
+            <div class="split-grid flip reveal-on-scroll">
+                <div class="about-content">
+                    <span class="section-label">Philosophy</span>
+                    <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px;">Powered by <span
+                            class="text-gradient">Intelligent Architecture</span></h2>
+                    <div style="line-height: 1.8; font-size: 1.1rem;">
+                        <p style="margin-bottom: 24px;">Our technology stack is built on a foundation of
+                            performance-first logic and modular design. We prioritize real-time infrastructure to ensure
+                            that every interaction is instantaneous and every data point is accurate.</p>
+                        <p>The platform's scalable structure is designed to grow alongside your ambition, providing a
+                            robust backbone for leagues of any complexity.</p>
+                    </div>
+                </div>
+                <div class="about-image philosophy-image-wrap philosophy-image-glow">
+                    <img src="../assets/images/about/TechnologyVisualization.jpg" alt="Technology & Philosophy"
+                        onerror="this.src='https://placehold.co/800x600/1E293B/FFF?text=Technology+Visualization'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 8️⃣ FINAL CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="about-glass-card final-cta-grad reveal-on-scroll"
+                style="text-align: center; border: none; padding: 80px 40px;">
+                <h2 style="font-size: 3rem; color: white; margin-bottom: 20px;">Ready to Power Your League?</h2>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.25rem; max-width: 600px; margin: 0 auto 40px;">Join
+                    the thousands of organizers who have upgraded their competition engine.</p>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="features.html" class="btn btn-lg btn-secondary"
+                        style="background: white; color: var(--color-primary);">Explore Engine</a>
+                    <a href="login.html" class="btn btn-lg btn-primary"
+                        style="background: var(--color-gray-900); border-color: var(--color-gray-900);">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-main-grid">
+                <!-- Column 1: Branding -->
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                            <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                        </svg>
+                        <span>LeagueForge</span>
+                    </a>
+                    <p>High-performance sports management infrastructure for professional leagues, academies, and competitive organizations. We provide the technology that powers the next generation of global sports competition.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="GitHub">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Platform -->
+                <div class="footer-nav-column">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home V1</a></li>
+                        <li><a href="home-v2.html">Home V2</a></li>
+                        <li><a href="engine.html">Engine</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company & Account -->
+                <div class="footer-nav-column">
+                    <div class="footer-section-group">
+                        <div class="footer-sub-section">
+                            <h4 class="footer-heading">Company</h4>
+                            <ul class="footer-links">
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-sub-section">
+                            <h4 class="footer-heading">Account</h4>
+                            <ul class="footer-links">
+                                <li><a href="dashboard-user.html">User Dashboard</a></li>
+                                <li><a href="dashboard-admin.html">Admin Dashboard</a></li>
+                                <li><a href="404.html">404 Page</a></li>
+                                <li><a href="coming-soon.html">Coming Soon</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Stay Informed -->
+                <div class="footer-newsletter">
+                    <h4 class="footer-heading">Stay Informed</h4>
+                    <div class="footer-newsletter-card">
+                        <p>Subscribe to our newsletter for platform updates and sports tech insights.</p>
+                        <form class="footer-newsletter-form" id="footer-newsletter-form">
+                            <input type="email" placeholder="Email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                        <span class="footer-tagline">Your data is secure. No spam, only industry insights.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 LeagueForge. Engineered for Excellence.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Scroll Reveal Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>

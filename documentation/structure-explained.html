@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LeagueForge Structure Explained — Understand the file and folder architecture.">
+    <title>Structure Explained — LeagueForge Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dark-mode.css">
+    <link rel="stylesheet" href="../assets/css/rtl.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="../pages/index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span>LeagueForge</span></a>
+            <nav class="nav" id="main-nav">
+                <a href="../pages/index.html" class="nav-link">Home</a>
+                <a href="installation.html" class="nav-link active">Docs</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+            </div>
+            <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="docs-sidebar">
+            <a href="installation.html">Installation</a>
+            <a href="customization.html">Customization</a>
+            <a href="structure-explained.html" class="active">Structure</a>
+            <a href="changelog.html">Changelog</a>
+        </aside>
+
+        <div class="docs-content">
+            <h1>Structure Explained</h1>
+            <p>Understand how LeagueForge is organized for clean, maintainable development.</p>
+
+            <h2>Complete File Tree</h2>
+            <pre><code>leagueforge/
+│
+├── assets/
+│   ├── css/
+│   │   ├── style.css          ← Main styles, variables, components
+│   │   ├── dark-mode.css      ← Dark theme overrides only
+│   │   ├── rtl.css            ← RTL layout adjustments only
+│   │   └── responsive.css     ← All media queries
+│   │
+│   ├── js/
+│   │   ├── main.js            ← Global: theme, RTL, nav, scroll
+│   │   └── dashboard.js       ← Dashboard-only: sidebar, sections
+│   │
+│   ├── images/                ← Image assets (add yours here)
+│   └── fonts/                 ← Custom fonts (add yours here)
+│
+├── pages/
+│   ├── index.html             ← Home V1 (primary landing)
+│   ├── home-v2.html           ← Home V2 (alternative layout)
+│   ├── features.html          ← Features showcase
+│   ├── pricing.html           ← Pricing plans
+│   ├── about.html             ← About the platform
+│   ├── contact.html           ← Contact form + info
+│   ├── login.html             ← Login / auth page
+│   ├── dashboard-user.html    ← User dashboard
+│   ├── dashboard-admin.html   ← Admin dashboard
+│   ├── 404.html               ← Error page
+│   └── coming-soon.html       ← Coming soon / placeholder
+│
+├── documentation/
+│   ├── installation.html      ← Setup guide
+│   ├── customization.html     ← Theming & customization
+│   ├── structure-explained.html ← This page
+│   └── changelog.html         ← Version history
+│
+├── sitemap.xml                ← SEO sitemap
+└── README.md                  ← Project readme</code></pre>
+
+            <h2>CSS Architecture</h2>
+            <p>Styles are split into four focused files:</p>
+            <ul>
+                <li><strong>style.css</strong> — All design tokens (CSS variables), base reset, typography, layout
+                    helpers, and component styles. This is the single source of truth for the design system.</li>
+                <li><strong>dark-mode.css</strong> — Only contains <code>[data-theme="dark"]</code> overrides. Swaps
+                    variable values for dark surfaces, text, and borders.</li>
+                <li><strong>rtl.css</strong> — Only contains <code>[dir="rtl"]</code> overrides. Flips layout direction
+                    for sidebar, nav, forms, and text alignment.</li>
+                <li><strong>responsive.css</strong> — Only contains <code>@media</code> queries. Organized by
+                    breakpoint: 1024px → 768px → 576px → 480px.</li>
+            </ul>
+
+            <h2>JavaScript Architecture</h2>
+            <p>JavaScript is split into two self-contained modules:</p>
+            <ul>
+                <li><strong>main.js</strong> — Loaded on <em>every</em> page. Handles theme toggle (localStorage), RTL
+                    toggle, header scroll effect, mobile nav, and smooth scroll. Wrapped in an IIFE for zero global
+                    leaks.</li>
+                <li><strong>dashboard.js</strong> — Loaded <em>only</em> on dashboard pages. Handles sidebar navigation,
+                    section switching (class toggling, no SPA routing), sport tabs, search filtering, and logout. Also
+                    wrapped in an IIFE.</li>
+            </ul>
+
+            <h2>Page Types</h2>
+            <h3>Marketing Pages</h3>
+            <p>Independent, standalone HTML pages (index, features, pricing, about, contact). Each has its own header,
+                content, and footer. No SPA-style section switching — every page is a real page load.</p>
+
+            <h3>Dashboard Pages</h3>
+            <p>Use a sidebar + main content layout. Sections are toggled via CSS classes (<code>.hidden</code>,
+                <code>.active</code>) managed by <code>dashboard.js</code>. Dashboard JS is only loaded on these pages.
+            </p>
+
+            <h3>Utility Pages</h3>
+            <p>Login, 404, and Coming Soon are minimal standalone pages that don't need header/footer navigation.</p>
+
+            <h2>Linking Convention</h2>
+            <p>All pages use clean relative paths:</p>
+            <ul>
+                <li>Page → Page: <code>href="features.html"</code> (same directory)</li>
+                <li>Page → Asset: <code>href="../assets/css/style.css"</code></li>
+                <li>Page → Docs: <code>href="../documentation/installation.html"</code></li>
+                <li>Docs → Page: <code>href="../pages/index.html"</code></li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

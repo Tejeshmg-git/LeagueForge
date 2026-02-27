@@ -1,0 +1,293 @@
+/* ============================================
+   LeagueForge — RTL Layout Adjustments
+   ============================================
+   Applied when: <html dir="rtl">
+   -------------------------------------------- */
+
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .back-arrow {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* --- Header --- */
+[dir="rtl"] .nav {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .nav-actions {
+    flex-direction: row-reverse;
+}
+
+/* --- Nav link active indicator --- */
+[dir="rtl"] .nav-link.active::after {
+    left: auto;
+    right: 0;
+}
+
+/* --- Buttons with icons --- */
+[dir="rtl"] .btn {
+    flex-direction: row-reverse;
+}
+
+/* --- Cards --- */
+[dir="rtl"] .card-body {
+    text-align: right;
+}
+
+/* --- Feature cards --- */
+[dir="rtl"] .feature-card {
+    text-align: center;
+}
+
+/* --- Pricing --- */
+[dir="rtl"] .pricing-features {
+    text-align: right;
+}
+
+[dir="rtl"] .pricing-features li {
+    flex-direction: row-reverse;
+}
+
+/* --- Forms --- */
+[dir="rtl"] .form-input,
+[dir="rtl"] .form-select,
+[dir="rtl"] textarea.form-input {
+    text-align: right;
+}
+
+/* --- Tables --- */
+[dir="rtl"] .table th,
+[dir="rtl"] .table td {
+    text-align: right;
+}
+
+/* --- Footer --- */
+[dir="rtl"] .footer-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .footer-bottom {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .footer-social {
+    flex-direction: row-reverse;
+}
+
+/* --- Dashboard sidebar --- */
+[dir="rtl"] .sidebar {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .sidebar-link {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+[dir="rtl"] .dashboard-main {
+    margin-left: 0;
+    margin-right: var(--sidebar-width);
+}
+
+[dir="rtl"] .dashboard-header {
+    flex-direction: row-reverse;
+}
+
+/* --- Testimonials --- */
+[dir="rtl"] .testimonial-author {
+    flex-direction: row-reverse;
+}
+
+/* --- Alerts --- */
+[dir="rtl"] .alert {
+    flex-direction: row-reverse;
+}
+
+/* --- Stat cards --- */
+[dir="rtl"] .stat-card {
+    text-align: center;
+}
+
+/* --- Tabs --- */
+[dir="rtl"] .tabs {
+    flex-direction: row-reverse;
+}
+
+/* --- Documentation layout --- */
+[dir="rtl"] .docs-layout {
+    direction: rtl;
+}
+
+[dir="rtl"] .docs-sidebar a {
+    text-align: right;
+}
+
+[dir="rtl"] .docs-content {
+    text-align: right;
+}
+
+[dir="rtl"] .docs-content pre {
+    direction: ltr;
+    text-align: left;
+}
+
+/* --- Badge --- */
+[dir="rtl"] .badge {
+    flex-direction: row-reverse;
+}
+
+/* --- CTA section — keep centered --- */
+[dir="rtl"] .cta-section {
+    text-align: center;
+}
+
+/* --- Hero — keep centered --- */
+[dir="rtl"] .hero {
+    text-align: center;
+}
+
+[dir="rtl"] .hero-actions {
+    flex-direction: row-reverse;
+}
+
+/* --- Section header — keep centered --- */
+[dir="rtl"] .section-header {
+    text-align: center;
+}
+
+/* --- Auth page --- */
+[dir="rtl"] .auth-card {
+    text-align: right;
+}
+
+[dir="rtl"] .auth-card h1,
+[dir="rtl"] .auth-card .subtitle,
+[dir="rtl"] .auth-footer {
+    text-align: center;
+}
+
+[dir="rtl"] .auth-divider {
+    flex-direction: row-reverse;
+}
+
+/* --- Flex helpers --- */
+[dir="rtl"] .flex-between {
+    flex-direction: row-reverse;
+}
+
+/* --- Home V1 Premium SaaS RTL Overrides --- */
+
+[dir="rtl"] .hero-split-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .hero-split-content {
+    text-align: right;
+}
+
+[dir="rtl"] .hero-badge {
+    padding: 6px 10px 6px 16px;
+    flex-direction: row;
+    /* Keep dot on start side */
+}
+
+[dir="rtl"] .hero-split-actions {
+    flex-direction: row;
+}
+
+[dir="rtl"] .hero-avatar {
+    margin-left: 0;
+    margin-right: -8px;
+}
+
+[dir="rtl"] .hero-avatar:first-child {
+    margin-right: 0;
+}
+
+[dir="rtl"] .hero-dashboard-topbar {
+    flex-direction: row;
+}
+
+[dir="rtl"] .hero-float-1 {
+    left: auto;
+    right: -32px;
+}
+
+[dir="rtl"] .hero-float-2 {
+    right: auto;
+    left: -24px;
+}
+
+[dir="rtl"] .hero-float-3 {
+    left: auto;
+    right: 10%;
+}
+
+[dir="rtl"] .hf-icon {
+    margin-left: 0;
+}
+
+[dir="rtl"] .feature-card-adv {
+    text-align: right;
+}
+
+[dir="rtl"] .how-step {
+    direction: rtl;
+}
+
+[dir="rtl"] .how-step-reverse {
+    direction: ltr;
+}
+
+[dir="rtl"] .how-step-reverse>* {
+    direction: rtl;
+}
+
+[dir="rtl"] .how-step-list li::before {
+    margin-left: 0;
+}
+
+[dir="rtl"] .stats-counter-card {
+    direction: rtl;
+}
+
+[dir="rtl"] .why-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .benefit-item {
+    text-align: right;
+}
+
+[dir="rtl"] .why-floating-badge {
+    left: auto;
+    right: -16px;
+    flex-direction: row;
+}
+
+[dir="rtl"] .cta-final {
+    text-align: center;
+}
+
+[dir="rtl"] .cta-final-actions {
+    flex-direction: row;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    [dir="rtl"] .hero-split-actions {
+        flex-direction: column;
+    }
+
+    [dir="rtl"] .cta-final-actions {
+        flex-direction: column;
+    }
+}

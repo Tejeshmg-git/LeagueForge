@@ -812,18 +812,34 @@
 <body>
 
     <!-- ==================== HEADER ==================== -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <header class="header" id="header">
-        <div class="container header-grid">
-            <div class="header-logo">
-                <a href="index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24">
+        <div class="container main-header">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <svg class="logo-icon-svg" viewBox="0 0 24 24">
                         <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
-                    </svg><span>LeagueForge</span></a>
+                    </svg>
+                    <span>LeagueForge</span>
+                </a>
             </div>
-            <nav class="nav-center" id="main-nav">
+            
+            <nav class="header-center" id="main-nav">
                 <div class="nav-dropdown">
-                    <a class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
                     <div class="dropdown-menu">
-                        <a href="index.html" class="dropdown-item">Home V1</a>
+                        <a href="../index.html" class="dropdown-item">Home V1</a>
                         <a href="home-v2.html" class="dropdown-item">Home V2</a>
                     </div>
                 </div>
@@ -831,20 +847,51 @@
                 <a href="features.html" class="nav-link ">Features</a>
                 <a href="pricing.html" class="nav-link ">Pricing</a>
                 <a href="blog.html" class="nav-link active">Blog</a>
-                <a href="about.html" class="nav-link ">About Us</a>
-                <a href="contact.html" class="nav-link ">Contact Us</a>
-                <a href="login.html" class="btn btn-sm btn-primary mobile-cta" style="display: none;">Get Started</a>
+                <a href="about.html" class="nav-link ">About</a>
+                <a href="contact.html" class="nav-link ">Contact</a>
+                
+                <!-- mobile-only items for sidenav -->
+                <div class="nav-dropdown mobile-only">
+                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                        <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
-            <div class="nav-actions-right">
-                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
-                <a href="login.html" class="btn btn-sm btn-primary header-cta">Get Started</a>
+            
+            <div class="header-right">
+                <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost rtl-toggle-btn" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                
+                <div class="nav-dropdown desktop-only">
+                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                        <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
+                
                 <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
                     <span></span><span></span><span></span>
                 </div>
             </div>
         </div>
     </header>
+
+
+
+
+
+
+
+
+
+
+
+
 
     <main>
         <!-- 1. INTEGRATED HERO (DARK) -->
@@ -870,28 +917,28 @@
                 <span class="section-label">Recently Published Intelligence</span>
                 <div class="trending-list">
                     <a href="article-real-time-scoring.html" class="trending-item">
-                        <img src="../blog/Real-Time Scoring Protocols.webp" class="trending-image" alt="Article">
+                        <img src="../assets/images/blog/Real-Time Scoring Protocols.webp" class="trending-image" alt="Article">
                         <div class="trending-copy">
                             <h4>Real-Time Scoring Protocols</h4>
                             <span>Engineering • 5 min read</span>
                         </div>
                     </a>
                     <a href="article-scaling-neighborhood-leagues.html" class="trending-item">
-                        <img src="../blog/Scaling Neighborhood Leagues.webp" class="trending-image" alt="Article">
+                        <img src="../assets/images/blog/Scaling Neighborhood Leagues.webp" class="trending-image" alt="Article">
                         <div class="trending-copy">
                             <h4>Scaling Neighborhood Leagues</h4>
                             <span>Expansion • 8 min read</span>
                         </div>
                     </a>
                     <a href="article-bracket-ux.html" class="trending-item">
-                        <img src="../blog/High-Intensity Bracket UX.jpg" class="trending-image" alt="Article">
+                        <img src="../assets/images/blog/High-Intensity Bracket UX.jpg" class="trending-image" alt="Article">
                         <div class="trending-copy">
                             <h4>High-Intensity Bracket UX</h4>
                             <span>Design • 4 min read</span>
                         </div>
                     </a>
                     <a href="article-real-time-validation.html" class="trending-item">
-                        <img src="../blog/The Global Standard for Real-Time Validation.webp" class="trending-image"
+                        <img src="../assets/images/blog/The Global Standard for Real-Time Validation.webp" class="trending-image"
                             alt="Article">
                         <div class="trending-copy">
                             <h4>Real-Time Validation Standards</h4>
@@ -1038,7 +1085,7 @@
                 <div class="breakout-grid reveal-on-scroll">
                     <div class="breakout-visual">
                         <div class="breakout-badge">Case Study</div>
-                        <img src="../blog/Hybrid Performance Ecosystems.webp" alt="Strategic Visualization"
+                        <img src="../assets/images/blog/Hybrid Performance Ecosystems.webp" alt="Strategic Visualization"
                             onerror="this.src='https://placehold.co/1200x800/0f172a/ffffff?text=Operational+Flow'">
                     </div>
                     <div class="breakout-info">
@@ -1076,7 +1123,7 @@
             <div class="footer-main-grid">
                 <!-- Column 1: Branding -->
                 <div class="footer-brand">
-                    <a href="index.html" class="logo">
+                    <a href="../index.html" class="logo">
                         <svg class="logo-icon-svg" viewBox="0 0 24 24">
                             <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
                         </svg>
@@ -1100,7 +1147,7 @@
                 <div class="footer-nav-column">
                     <h4 class="footer-heading">Platform</h4>
                     <ul class="footer-links">
-                        <li><a href="index.html">Home V1</a></li>
+                        <li><a href="../index.html">Home V1</a></li>
                         <li><a href="home-v2.html">Home V2</a></li>
                         <li><a href="engine.html">Engine</a></li>
                         <li><a href="features.html">Features</a></li>
@@ -1115,8 +1162,8 @@
                         <div class="footer-sub-section">
                             <h4 class="footer-heading">Company</h4>
                             <ul class="footer-links">
-                                <li><a href="about.html">About Us</a></li>
-                                <li><a href="contact.html">Contact Us</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="contact.html">Contact</a></li>
                             </ul>
                         </div>
                         <div class="footer-sub-section">

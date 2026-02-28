@@ -357,24 +357,133 @@
                 font-size: 1.8rem;
             }
         }
+
+        /* --- Fixed Header Layout --- */
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--report-text-main);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .header .nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .header .nav-link {
+            text-decoration: none;
+            color: var(--report-text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--report-transition);
+        }
+
+        .header .nav-link:hover {
+            color: var(--report-accent);
+        }
+
+        .header .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
     </style>
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="container">
-            <a href="index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span>LeagueForge</span></a>
-            <nav class="nav">
-                <a href="blog.html" class="nav-link"><span class="back-arrow">←</span> Back to Blog</a>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <header class="header" id="header">
+        <div class="container main-header">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                        <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                    </svg>
+                    <span>LeagueForge</span>
+                </a>
+            </div>
+            
+            <nav class="header-center" id="main-nav">
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="../index.html" class="dropdown-item">Home V1</a>
+                        <a href="home-v2.html" class="dropdown-item">Home V2</a>
+                    </div>
+                </div>
+                <a href="engine.html" class="nav-link ">Engine</a>
+                <a href="features.html" class="nav-link ">Features</a>
+                <a href="pricing.html" class="nav-link ">Pricing</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="about.html" class="nav-link ">About</a>
+                <a href="contact.html" class="nav-link ">Contact</a>
+                
+                <!-- mobile-only items for sidenav -->
+                <div class="nav-dropdown mobile-only">
+                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                        <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
-            <div class="nav-actions">
-                <button id="rtl-toggle" class="btn btn-icon" aria-label="Toggle RTL">RTL</button>
-                <button id="theme-toggle" class="btn btn-icon" aria-label="Toggle Theme">🌙</button>
-                <a href="login.html" class="btn btn-sm btn-primary">Get Started</a>
+            
+            <div class="header-right">
+                <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost rtl-toggle-btn" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                
+                <div class="nav-dropdown desktop-only">
+                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                        <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
+                
+                <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </div>
             </div>
         </div>
     </header>
+
+
+
+
+
+
+
+
+
+
+
+
 
     <main>
         <article>
@@ -390,7 +499,7 @@
 
             <!-- Hero Image -->
             <div class="hero-image-wrap reveal">
-                <img src="../blog/Real-Time Scoring Protocols.webp" alt="Scoring Command Center" class="hero-image">
+                <img src="../assets/images/blog/Real-Time Scoring Protocols.webp" alt="Scoring Command Center" class="hero-image">
             </div>
 
             <div class="report-content">
@@ -518,7 +627,7 @@
             <div class="footer-main-grid">
                 <!-- Column 1: Branding -->
                 <div class="footer-brand">
-                    <a href="index.html" class="logo">
+                    <a href="../index.html" class="logo">
                         <svg class="logo-icon-svg" viewBox="0 0 24 24">
                             <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
                         </svg>
@@ -542,7 +651,7 @@
                 <div class="footer-nav-column">
                     <h4 class="footer-heading">Platform</h4>
                     <ul class="footer-links">
-                        <li><a href="index.html">Home V1</a></li>
+                        <li><a href="../index.html">Home V1</a></li>
                         <li><a href="home-v2.html">Home V2</a></li>
                         <li><a href="engine.html">Engine</a></li>
                         <li><a href="features.html">Features</a></li>
@@ -557,8 +666,8 @@
                         <div class="footer-sub-section">
                             <h4 class="footer-heading">Company</h4>
                             <ul class="footer-links">
-                                <li><a href="about.html">About Us</a></li>
-                                <li><a href="contact.html">Contact Us</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="contact.html">Contact</a></li>
                             </ul>
                         </div>
                         <div class="footer-sub-section">

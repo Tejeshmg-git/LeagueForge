@@ -19,21 +19,86 @@
 
 <body>
 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <header class="header" id="header">
-        <div class="container">
-            <a href="../pages/index.html" class="logo"><svg class="logo-icon-svg" viewBox="0 0 24 24"><path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z"/></svg><span>LeagueForge</span></a>
-            <nav class="nav" id="main-nav">
-                <a href="../pages/index.html" class="nav-link">Home</a>
-                <a href="installation.html" class="nav-link active">Docs</a>
-            </nav>
-            <div class="nav-actions">
-                <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-                <button class="btn btn-sm btn-ghost" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+        <div class="container main-header">
+            <div class="header-left">
+                <a href="../index.html" class="logo">
+                    <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                        <path d="M12 2l9 4.9v10.2L12 22l-9-4.9V6.9L12 2zm0 6l4 4-4 4-4-4 4-4z" />
+                    </svg>
+                    <span>LeagueForge</span>
+                </a>
             </div>
-            <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span></div>
+            
+            <nav class="header-center" id="main-nav">
+                <div class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="../index.html" class="dropdown-item">Home V1</a>
+                        <a href="home-v2.html" class="dropdown-item">Home V2</a>
+                    </div>
+                </div>
+                <a href="engine.html" class="nav-link ">Engine</a>
+                <a href="features.html" class="nav-link ">Features</a>
+                <a href="pricing.html" class="nav-link ">Pricing</a>
+                <a href="blog.html" class="nav-link ">Blog</a>
+                <a href="about.html" class="nav-link ">About</a>
+                <a href="contact.html" class="nav-link ">Contact</a>
+                
+                <!-- mobile-only items for sidenav -->
+                <div class="nav-dropdown mobile-only">
+                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                        <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
+            </nav>
+            
+            <div class="header-right">
+                <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="btn btn-sm btn-ghost rtl-toggle-btn" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
+                
+                <div class="nav-dropdown desktop-only">
+                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard <span class="chevron">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                        <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
+                
+                <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
         </div>
     </header>
+
+
+
+
+
+
+
+
+
+
+
+
 
     <div class="docs-layout">
         <aside class="docs-sidebar">

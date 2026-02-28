@@ -15,12 +15,8 @@
 }
 
 /* --- Header --- */
-[dir="rtl"] .nav {
-    flex-direction: row-reverse;
-}
-
-[dir="rtl"] .nav-actions {
-    flex-direction: row-reverse;
+[dir="rtl"] .header-center .nav-link {
+    gap: 8px;
 }
 
 /* --- Nav link active indicator --- */
@@ -289,5 +285,48 @@
 
     [dir="rtl"] .cta-final-actions {
         flex-direction: column;
+    }
+}
+
+/* --- Fix RTL Punctuation marks (forcing correct neutral character display) --- */
+/* The plaintext bidi causes LTR computed direction for English text, making start=left. 
+   We must force text-align: right to keep layout visually mirrored. */
+[dir="rtl"] p,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] .subtitle,
+[dir="rtl"] .desc,
+[dir="rtl"] li,
+[dir="rtl"] .footer-heading,
+[dir="rtl"] .footer-links a,
+[dir="rtl"] .footer-copyright,
+[dir="rtl"] .footer-legal-links a,
+[dir="rtl"] .footer-tagline {
+    unicode-bidi: plaintext;
+    text-align: right !important;
+}
+
+/* --- Explicit RTL Footer Fixes --- */
+[dir="rtl"] .footer-brand,
+[dir="rtl"] .footer-newsletter {
+    text-align: right !important;
+}
+
+[dir="rtl"] .footer-brand .logo,
+[dir="rtl"] .footer-social {
+    justify-content: flex-start;
+    /* flex-start is right in RTL */
+}
+
+@media (max-width: 576px) {
+
+    [dir="rtl"] .footer-brand,
+    [dir="rtl"] .footer-newsletter {
+        align-items: flex-start;
+        /* flex-start cross-axis is right in RTL */
     }
 }

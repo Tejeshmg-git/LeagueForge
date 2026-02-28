@@ -64,6 +64,7 @@
     function initRTL() {
         applyDir(getStoredDir());
 
+        // Support multiple RTL toggles if they exist (e.g. desktop + mobile)
         const toggleBtn = document.getElementById('rtl-toggle');
         if (toggleBtn) {
             toggleBtn.addEventListener('click', function () {
@@ -74,44 +75,42 @@
     }
 
 
-
     /* --------------------------------------------------
-       4. Mobile Navigation
+       3. Mobile Navigation
        -------------------------------------------------- */
     function initMobileNav() {
-        const toggle = document.querySelector('.mobile-nav-toggle');
-        const nav = document.querySelector('.nav-center');
-        if (!toggle || !nav) return;
+        const toggle = document.getElementById('mobile-nav-toggle');
+        const nav = document.getElementById('main-nav');
 
-        toggle.addEventListener('click', function () {
-            toggle.classList.toggle('active');
-            nav.classList.toggle('open');
-            document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
-        });
-
-        // Close nav when a link is clicked (ignore dropdown toggles)
-        nav.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function (link) {
-            link.addEventListener('click', function () {
-                toggle.classList.remove('active');
-                nav.classList.remove('open');
-                document.body.style.overflow = '';
+        if (toggle && nav) {
+            toggle.addEventListener('click', function () {
+                toggle.classList.toggle('active');
+                nav.classList.toggle('open');
+                document.body.classList.toggle('no-scroll');
             });
-        });
+        }
 
-        // Handle Mobile Dropdown Clicks
+        // Handle Mobile Dropdown Clicks (for all dropdowns in nav)
         const dropdowns = nav.querySelectorAll('.nav-dropdown');
         dropdowns.forEach(function (dd) {
             const ddLink = dd.querySelector('.nav-link');
             if (ddLink) {
                 ddLink.addEventListener('click', function (e) {
-                    if (window.innerWidth <= 768) {
+                    if (window.innerWidth <= 1023) {
                         e.preventDefault();
+                        e.stopPropagation();
+
                         const isOpen = dd.classList.contains('active');
+
                         // Close all other dropdowns
-                        dropdowns.forEach(d => d.classList.remove('active'));
-                        if (!isOpen) {
-                            dd.classList.add('active');
-                        }
+                        dropdowns.forEach(function (otherDd) {
+                            if (otherDd !== dd) {
+                                otherDd.classList.remove('active');
+                            }
+                        });
+
+                        // Toggle current
+                        dd.classList.toggle('active');
                     }
                 });
             }

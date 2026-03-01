@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description"
         content="LeagueForge Pricing — Choose the plan that fits your league. Free, Pro, and Enterprise options available.">
     <title>Pricing — LeagueForge</title>
@@ -19,19 +19,19 @@
 
 <body>
 
-                                                    <!-- ==================== HEADER ==================== -->
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <!-- ==================== HEADER ==================== -->
+
+
+
+
+
+
+
+
+
+
+
+
     <header class="header" id="header">
         <div class="container main-header">
             <div class="header-left">
@@ -42,10 +42,11 @@
                     <span>LeagueForge</span>
                 </a>
             </div>
-            
+
             <nav class="header-center" id="main-nav">
                 <div class="nav-dropdown">
-                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span
+                            class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="../index.html" class="dropdown-item">Home V1</a>
                         <a href="home-v2.html" class="dropdown-item">Home V2</a>
@@ -57,10 +58,11 @@
                 <a href="blog.html" class="nav-link ">Blog</a>
                 <a href="about.html" class="nav-link ">About</a>
                 <a href="contact.html" class="nav-link ">Contact</a>
-                
+
                 <!-- mobile-only items for sidenav -->
                 <div class="nav-dropdown mobile-only">
-                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span
+                            class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
@@ -68,20 +70,21 @@
                 </div>
                 <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
-            
+
             <div class="header-right">
                 <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
                 <button class="btn btn-sm btn-ghost rtl-toggle-btn" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
-                
+
                 <div class="nav-dropdown desktop-only">
-                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard
+                        <span class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
                 <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
-                
+
                 <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
                     <span></span><span></span><span></span>
                 </div>
@@ -103,8 +106,42 @@
 
     <!-- PRICING STYLES (LOCAL) -->
     <style>
-        .pricing-hero {
-            padding: 100px 0 60px;
+        #pricing-hero.pricing-hero {
+            position: relative;
+            padding: 110px 0 80px !important;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)),
+                url('../assets/images/pricing/HeroImage.jpg') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            color: #ffffff !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #pricing-hero h1 {
+            color: #ffffff !important;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            -webkit-text-fill-color: initial !important;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        #pricing-hero p {
+            color: rgba(255, 255, 255, 0.9) !important;
+            max-width: 700px;
+            margin: 24px auto 0;
+            font-size: 1.25rem;
+            line-height: 1.6;
+        }
+
+        #pricing-hero .section-tag {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
         }
 
         .pricing-grid {
@@ -355,6 +392,75 @@
             .pricing-hero {
                 padding: 60px 0 40px;
             }
+
+            /* Responsive Feature Comparison Table */
+            .comparison-table {
+                min-width: 100%;
+                display: block;
+            }
+
+            .comparison-table thead {
+                display: none;
+            }
+
+            .comparison-table tbody,
+            .comparison-table tr,
+            .comparison-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .comparison-table tr {
+                margin-bottom: 24px;
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                background: var(--bg-card);
+                overflow: hidden;
+            }
+
+            .comparison-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border-color);
+                text-align: right;
+            }
+
+            .comparison-table td:last-child {
+                border-bottom: none;
+            }
+
+            /* Feature Heading Row */
+            .comparison-table td:first-child {
+                display: block;
+                text-align: center;
+                background: rgba(79, 70, 229, 0.05);
+                color: var(--color-primary);
+                font-size: 1.1rem;
+                padding: 18px 16px;
+                border-bottom: 2px solid var(--color-primary);
+            }
+
+            [data-theme="dark"] .comparison-table td:first-child {
+                background: rgba(99, 102, 241, 0.1);
+            }
+
+            /* Plan Labels */
+            .comparison-table td:not(:first-child)::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--text-secondary);
+                text-align: left;
+            }
+
+            [dir="rtl"] .comparison-table td:not(:first-child) {
+                text-align: left;
+            }
+
+            [dir="rtl"] .comparison-table td:not(:first-child)::before {
+                text-align: right;
+            }
         }
 
         /* Value Metrics */
@@ -528,7 +634,7 @@
 
         /* Risk-Free Guarantee */
         .guarantee-banner {
-            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            background: linear-gradient(135deg, #2563eb, #1e3a8a);
             padding: 80px 40px;
             border-radius: 32px;
             color: white;
@@ -536,6 +642,7 @@
             position: relative;
             overflow: hidden;
             margin-bottom: 80px;
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.35);
         }
 
         .guarantee-banner h2 {
@@ -722,19 +829,14 @@
             <span class="section-tag"
                 style="display: inline-block; padding: 6px 16px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--color-primary); background: rgba(79, 70, 229, 0.1); border-radius: 100px; margin-bottom: 20px;">Flexible
                 Plans</span>
-            <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1;">Simple, Transparent
-                <span class="text-gradient">Pricing</span>
-            </h1>
-            <p
-                style="max-width: 700px; margin: 24px auto 0; font-size: 1.2rem; color: var(--text-secondary); line-height: 1.6;">
-                Scale your championship from a local neighborhood league to a global professional ecosystem. No surprise
-                fees, ever.
-            </p>
+            <h1>Simple, Transparent <span class="text-gradient">Pricing Plans</span></h1>
+            <p>Scale your championship from a local neighborhood league to a global professional ecosystem. No surprise
+                fees, ever.</p>
         </div>
     </section>
 
     <!-- SECTION 2: PRICING CARDS -->
-    <section class="section" id="pricing-plans" style="padding-top: 0;">
+    <section class="section" id="pricing-plans" style="padding-top: 80px;">
         <div class="container">
             <!-- Billing Toggle -->
             <div class="billing-toggle-wrapper">
@@ -822,45 +924,45 @@
                     <tbody>
                         <tr>
                             <td>Maximum Teams</td>
-                            <td>4 Teams</td>
-                            <td>24 Teams</td>
-                            <td>Unlimited</td>
+                            <td data-label="Starter">4 Teams</td>
+                            <td data-label="Pro">24 Teams</td>
+                            <td data-label="Enterprise">Unlimited</td>
                         </tr>
                         <tr>
                             <td>Active Leagues</td>
-                            <td>1 League</td>
-                            <td>5 Leagues</td>
-                            <td>Unlimited</td>
+                            <td data-label="Starter">1 League</td>
+                            <td data-label="Pro">5 Leagues</td>
+                            <td data-label="Enterprise">Unlimited</td>
                         </tr>
                         <tr>
                             <td>Data Logic Engine</td>
-                            <td>Standard</td>
-                            <td>Advanced</td>
-                            <td>Customized</td>
+                            <td data-label="Starter">Standard</td>
+                            <td data-label="Pro">Advanced</td>
+                            <td data-label="Enterprise">Customized</td>
                         </tr>
                         <tr>
                             <td>Live Standings</td>
-                            <td><span class="check-icon">✓</span></td>
-                            <td><span class="check-icon">✓</span></td>
-                            <td><span class="check-icon">✓</span></td>
+                            <td data-label="Starter"><span class="check-icon">✓</span></td>
+                            <td data-label="Pro"><span class="check-icon">✓</span></td>
+                            <td data-label="Enterprise"><span class="check-icon">✓</span></td>
                         </tr>
                         <tr>
                             <td>Player Stats</td>
-                            <td><span class="cross-icon">✗</span></td>
-                            <td><span class="check-icon">✓</span></td>
-                            <td><span class="check-icon">✓</span></td>
+                            <td data-label="Starter"><span class="cross-icon">✗</span></td>
+                            <td data-label="Pro"><span class="check-icon">✓</span></td>
+                            <td data-label="Enterprise"><span class="check-icon">✓</span></td>
                         </tr>
                         <tr>
                             <td>Custom Branding</td>
-                            <td><span class="cross-icon">✗</span></td>
-                            <td><span class="cross-icon">✗</span></td>
-                            <td><span class="check-icon">✓</span></td>
+                            <td data-label="Starter"><span class="cross-icon">✗</span></td>
+                            <td data-label="Pro"><span class="cross-icon">✗</span></td>
+                            <td data-label="Enterprise"><span class="check-icon">✓</span></td>
                         </tr>
                         <tr>
                             <td>API Integration</td>
-                            <td><span class="cross-icon">✗</span></td>
-                            <td><span class="cross-icon">✗</span></td>
-                            <td><span class="check-icon">✓</span></td>
+                            <td data-label="Starter"><span class="cross-icon">✗</span></td>
+                            <td data-label="Pro"><span class="cross-icon">✗</span></td>
+                            <td data-label="Enterprise"><span class="check-icon">✓</span></td>
                         </tr>
                     </tbody>
                 </table>
@@ -1037,7 +1139,7 @@
 
                 <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
                     <a href="login.html" class="btn btn-lg"
-                        style="background: white; color: #059669; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">Get
+                        style="background: white; color: #2563eb; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">Get
                         Started Free</a>
                     <a href="contact.html" class="btn btn-lg"
                         style="border: 2px solid rgba(255,255,255,0.4); color: white; background: transparent; font-weight: 700;">Talk
@@ -1047,7 +1149,7 @@
         </div>
     </section>
 
-                                                                <!-- ==================== FOOTER ==================== -->
+    <!-- ==================== FOOTER ==================== -->
     <footer class="footer" id="footer">
         <div class="footer-container">
             <div class="footer-main-grid">
@@ -1059,16 +1161,27 @@
                         </svg>
                         <span>LeagueForge</span>
                     </a>
-                    <p>High-performance sports management infrastructure for professional leagues, academies, and competitive organizations. We provide the technology that powers the next generation of global sports competition.</p>
+                    <p>High-performance sports management infrastructure for professional leagues, academies, and
+                        competitive organizations. We provide the technology that powers the next generation of global
+                        sports competition.</p>
                     <div class="footer-social">
                         <a href="#" aria-label="Twitter">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
                         </a>
                         <a href="#" aria-label="GitHub">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
                         </a>
                         <a href="#" aria-label="LinkedIn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                            </svg>
                         </a>
                     </div>
                 </div>

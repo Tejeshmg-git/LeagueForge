@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description"
         content="LeagueForge Engine — The high-performance core for sports management and automation.">
     <title>Engine — LeagueForge Sports Management</title>
@@ -16,23 +16,511 @@
     <link rel="stylesheet" href="../assets/css/dark-mode.css">
     <link rel="stylesheet" href="../assets/css/rtl.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
+    <style>
+        :root {
+            --engine-accent: #6366F1;
+            --engine-accent-soft: rgba(99, 102, 241, 0.1);
+            --engine-bg: #f8fafc;
+            --engine-card-bg: #ffffff;
+            --engine-text-main: #0f172a;
+            --engine-text-muted: #64748b;
+        }
+
+        [data-theme="dark"] {
+            --engine-bg: #0f172a;
+            --engine-card-bg: #1e293b;
+            --engine-text-main: #f1f5f9;
+            --engine-text-muted: #94a3b8;
+        }
+
+        .engine-page {
+            background-color: var(--engine-bg);
+            color: var(--engine-text-main);
+        }
+
+        .engine-section {
+            padding: 120px 0;
+        }
+
+        /* --- Hero Enhancement (Cinematic Background) --- */
+        .engine-hero {
+            position: relative;
+            padding: 180px 0 160px;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 40%, rgba(15, 23, 42, 0.4) 100%),
+                url('../assets/images/engine/engine-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .engine-hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 950;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #ffffff !important;
+            -webkit-text-fill-color: initial !important;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-engine-main {
+            background: var(--engine-accent);
+            color: #ffffff;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-weight: 800;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+            border: none;
+        }
+
+        .btn-engine-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+            color: #ffffff;
+        }
+
+        .btn-engine-outline {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-weight: 800;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-engine-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        /* --- Core Modules Grid --- */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .module-card {
+            background: var(--engine-card-bg);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 24px;
+            padding: 48px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border-color: var(--engine-accent);
+        }
+
+        .module-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--engine-accent-soft);
+            color: var(--engine-accent);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .module-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .module-features {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .module-features li {
+            font-size: 0.95rem;
+            color: var(--engine-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-features li::before {
+            content: "→";
+            color: var(--engine-accent);
+            font-weight: bold;
+        }
+
+        /* --- Architecture Flow --- */
+        .arch-section {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 24px;
+            margin: 0 20px;
+            padding: 100px 0;
+        }
+
+        [data-theme="dark"] .arch-section {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .arch-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .arch-flow::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--engine-accent), transparent);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .arch-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: #1e293b;
+            border: 2px solid var(--engine-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--engine-accent);
+            box-shadow: 0 0 30px var(--engine-accent-soft);
+        }
+
+        .arch-step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .arch-step p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* --- Performance Band --- */
+        .stats-band {
+            padding: 80px 0;
+            background: var(--engine-bg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--engine-text-main);
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            font-weight: 600;
+            color: var(--engine-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        /* --- Enterprise CTA Section --- */
+        .engine-cta-section {
+            background: linear-gradient(135deg, var(--color-primary), #7C3AED) !important;
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+            margin: 0 auto 100px;
+            padding: 120px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            max-width: 1280px;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.3);
+        }
+
+        .engine-cta-section::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .engine-cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .engine-cta-content h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .engine-cta-content p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 48px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .engine-cta-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .engine-btn-primary {
+            background: #ffffff;
+            color: var(--color-primary);
+            padding: 20px 48px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: none;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .engine-btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            color: #7C3AED;
+        }
+
+        .engine-btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            padding: 20px 48px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .engine-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-4px);
+            color: #ffffff;
+        }
+
+        /* --- Final Mobile Responsiveness & Visibility Fixes --- */
+        @media (max-width: 991px) {
+            .engine-section {
+                padding: 60px 0;
+            }
+
+            .engine-hero {
+                padding: 100px 0 80px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                min-height: auto;
+                background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9)),
+                    url('../assets/images/engine/engine-hero.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+
+            .engine-hero-content {
+                max-width: 100%;
+                margin: 0 auto;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .engine-hero h1 {
+                font-size: 2.25rem !important;
+                margin-bottom: 20px;
+                line-height: 1.1;
+                display: block !important;
+                visibility: visible !important;
+            }
+
+            .engine-hero p {
+                font-size: 1.05rem !important;
+                margin: 0 auto 32px;
+                color: #ffffff !important;
+                opacity: 0.9 !important;
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                width: 100%;
+                max-width: 320px;
+                margin: 32px auto 0;
+            }
+
+            .hero-actions .btn-engine-main,
+            .hero-actions .btn-engine-outline {
+                width: 100%;
+                margin: 0 !important;
+                padding: 16px 32px;
+                text-align: center;
+            }
+
+            /* Stack all grids on mobile */
+            .modules-grid,
+            .stats-grid,
+            .arch-flow,
+            .engine-split-grid {
+                grid-template-columns: 1fr !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 32px !important;
+                text-align: center !important;
+            }
+
+            .stat-item h3 {
+                font-size: 2.5rem !important;
+            }
+
+            .arch-section {
+                margin: 0;
+                border-radius: 0;
+                padding: 60px 0;
+            }
+
+            .arch-inner-container {
+                padding: 0 15px !important;
+            }
+
+            .arch-heading {
+                font-size: 1.6rem !important;
+                line-height: 1.2 !important;
+            }
+
+            .arch-flow::before {
+                display: none;
+            }
+
+            .arch-step {
+                padding: 0 !important;
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .module-card {
+                padding: 32px 24px;
+                text-align: left;
+            }
+
+            .engine-visual-frame {
+                transform: none !important;
+                margin-top: 40px;
+                border-radius: 20px !important;
+            }
+
+            .engine-cta-section {
+                margin: 0 !important;
+                border-radius: 0 !important;
+                padding: 60px 20px !important;
+            }
+
+            /* Visibility fix for reveal-on-scroll */
+            .reveal-on-scroll {
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .engine-hero h1 {
+                font-size: 1.85rem !important;
+            }
+
+            .arch-heading {
+                font-size: 1.45rem !important;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="engine-page">
 
-                                                    <!-- ==================== HEADER ==================== -->
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <!-- ==================== HEADER ==================== -->
+
+
+
+
+
+
+
+
+
+
+
+
     <header class="header" id="header">
         <div class="container main-header">
             <div class="header-left">
@@ -43,10 +531,11 @@
                     <span>LeagueForge</span>
                 </a>
             </div>
-            
+
             <nav class="header-center" id="main-nav">
                 <div class="nav-dropdown">
-                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link " id="home-dropdown">Home <span
+                            class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="../index.html" class="dropdown-item">Home V1</a>
                         <a href="home-v2.html" class="dropdown-item">Home V2</a>
@@ -58,10 +547,11 @@
                 <a href="blog.html" class="nav-link ">Blog</a>
                 <a href="about.html" class="nav-link ">About</a>
                 <a href="contact.html" class="nav-link ">Contact</a>
-                
+
                 <!-- mobile-only items for sidenav -->
                 <div class="nav-dropdown mobile-only">
-                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span
+                            class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
@@ -69,20 +559,21 @@
                 </div>
                 <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
-            
+
             <div class="header-right">
                 <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
                 <button class="btn btn-sm btn-ghost rtl-toggle-btn" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
-                
+
                 <div class="nav-dropdown desktop-only">
-                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard
+                        <span class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
                 <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
-                
+
                 <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
                     <span></span><span></span><span></span>
                 </div>
@@ -103,144 +594,196 @@
 
 
     <!-- ============================================================
-       SECTION 1 — ENGINE HERO
+       SECTION 1 — ENGINE HERO (CINEMATIC)
        ============================================================ -->
-    <section class="engine-hero engine-section" id="hero">
-        <div class="container">
-            <div class="engine-hero-grid">
-                <div class="engine-hero-content animate-slide-up">
-                    <div class="engine-bullet" style="width: fit-content; margin-bottom: 20px;">V2 ENGINE CORE ACTIVE
-                    </div>
-                    <h1>The LeagueForge<br>Engine</h1>
-                    <p>A high-performance control system built to automate leagues at any scale.</p>
-                    <div class="engine-bullets">
-                        <div class="engine-bullet">⚡ Smart automation</div>
-                        <div class="engine-bullet">⚡ Real-time updates</div>
-                        <div class="engine-bullet">⚡ Secure architecture</div>
-                    </div>
-                    <div class="hero-actions" style="margin-top: 40px;">
-                        <a href="login.html" class="btn btn-lg btn-primary">Initialize Engine</a>
-                    </div>
-                </div>
-                <div class="engine-hero-visual">
-                    <div class="engine-visual-frame">
-                        <div class="engine-image-wrapper">
-                            <img src="../assets/images/engine/engine-hero.jpg" alt="Engine Core Visual" loading="lazy">
-                        </div>
-                    </div>
+    <section class="engine-hero reveal-on-scroll" id="hero">
+        <div class="container hero-center-wrap">
+            <div class="engine-hero-content">
+                <span class="text-accent-v2 animate-fade-in"
+                    style="font-weight: 800; letter-spacing: 2px; margin-bottom: 20px; display: block; color: #818cf8; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+                    CORE ENGINE V2.0 ACTIVE</span>
+                <h1 class="animate-slide-up">Intelligent <span class="text-gradient">Product Architecture</span></h1>
+                <p class="animate-slide-up"
+                    style="font-size: 1.25rem; color: #ffffff !important; line-height: 1.6; max-width: 600px; animation-delay: 0.1s; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+                    A high-performance control system designed to automate competitive leagues with military-grade
+                    precision and real-time synchronization.
+                </p>
+                <div class="hero-actions animate-slide-up" style="margin-top: 40px; animation-delay: 0.2s;">
+                    <a href="login.html" class="btn-engine-main">Initialize Core Engine</a>
+                    <a href="#core-modules" class="btn-engine-outline" style="margin-left: 20px;">Explore
+                        Architecture</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ============================================================
-       SECTION 2 — SMART SCHEDULING CORE
+       SECTION 2 — CORE ENGINE MODULES (GRID)
        ============================================================ -->
-    <section class="engine-section engine-reverse" id="scheduling">
+    <section class="engine-section" id="core-modules">
         <div class="container">
-            <div class="engine-split-grid">
-                <div class="engine-visual">
-                    <div class="engine-visual-frame" style="transform: perspective(2000px) rotateY(10deg);">
-                        <div class="engine-image-wrapper">
-                            <img src="../assets/images/engine/scheduling-ui.jpg" alt="Scheduling UI" loading="lazy">
-                        </div>
+            <div style="text-align: center; max-width: 700px; margin: 0 auto 80px;">
+                <span class="text-accent-v2" style="font-weight: 800; letter-spacing: 2px;">MODULAR SYSTEM</span>
+                <h2 style="font-size: 2.5rem; margin-top: 20px;">Precision Core Modules</h2>
+                <p style="color: var(--engine-text-muted);">Every component of the LeagueForge engine is built for
+                    isolation, performance, and cross-module reliability.</p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- Module 1: Scheduling -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
                     </div>
+                    <div>
+                        <h3>Automated Scheduling Core</h3>
+                        <p style="color: var(--engine-text-muted); margin-top: 10px;">Generate balanced fixtures
+                            instantly with intelligent round-robin and knockout logic.</p>
+                    </div>
+                    <ul class="module-features">
+                        <li>Auto fixture generator</li>
+                        <li>Conflict detection</li>
+                        <li>Knockout progression logic</li>
+                    </ul>
                 </div>
-                <div class="engine-content">
-                    <span class="text-accent-v2-alt" style="font-weight: 800; letter-spacing: 2px;">AUTOMATION</span>
-                    <h2 style="margin: 20px 0;">Automated Scheduling Core</h2>
-                    <p>Generate balanced fixtures instantly with intelligent round-robin and knockout logic. Venue and
-                        time conflicts are automatically detected and resolved.</p>
-                    <div class="engine-feature-list">
-                        <div class="engine-feature-item"><i>✓</i> Auto fixture generator</div>
-                        <div class="engine-feature-item"><i>✓</i> Conflict detection</div>
-                        <div class="engine-feature-item"><i>✓</i> Knockout progression logic</div>
+
+                <!-- Module 2: Live Sync -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83">
+                            </path>
+                        </svg>
                     </div>
+                    <div>
+                        <h3>Live Data Processing</h3>
+                        <p style="color: var(--engine-text-muted); margin-top: 10px;">Every score update and ranking
+                            change is processed and reflected in sub-100ms.</p>
+                    </div>
+                    <ul class="module-features">
+                        <li>Instant leaderboard updates</li>
+                        <li>Multi-device sync</li>
+                        <li>Dynamic stat recalculation</li>
+                    </ul>
+                </div>
+
+                <!-- Module 3: Infrastructure -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Scalable Infrastructure</h3>
+                        <p style="color: var(--engine-text-muted); margin-top: 10px;">Built for massive concurrency,
+                            maintaining low latency under heavy tournament loads.</p>
+                    </div>
+                    <ul class="module-features">
+                        <li>Handles 100+ teams</li>
+                        <li>Low latency ranking system</li>
+                        <li>Optimized data queries</li>
+                    </ul>
+                </div>
+
+                <!-- Module 4: Governance -->
+                <div class="module-card">
+                    <div class="module-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Role & Data Governance</h3>
+                        <p style="color: var(--engine-text-muted); margin-top: 10px;">Granular role control ensures
+                            secure league operations across all management tiers.</p>
+                    </div>
+                    <ul class="module-features">
+                        <li>Role-based access control</li>
+                        <li>Encrypted storage</li>
+                        <li>Secure authentication layers</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ============================================================
-       SECTION 3 — REAL-TIME DATA ENGINE
+       SECTION 3 — IMMERSIVE ARCHITECTURE VISUAL
        ============================================================ -->
-    <section class="engine-section" id="real-time">
+    <section class="engine-section" style="background: var(--engine-accent-soft);" id="immersive">
         <div class="container">
-            <div class="engine-split-grid">
-                <div class="engine-content">
-                    <span class="text-accent-v2" style="font-weight: 800; letter-spacing: 2px;">LIVE SYNC</span>
-                    <h2 style="margin: 20px 0;">Live Data Processing Engine</h2>
-                    <p>Every score, update, and ranking change is processed instantly and reflected across devices in
-                        real time.</p>
-                    <div class="engine-feature-list">
-                        <div class="engine-feature-item"><i>✓</i> Instant leaderboard updates</div>
-                        <div class="engine-feature-item"><i>✓</i> Multi-device sync</div>
-                        <div class="engine-feature-item"><i>✓</i> Dynamic stat recalculation</div>
-                    </div>
-                </div>
-                <div class="engine-visual">
-                    <div class="engine-card-glass" style="padding: 0;">
-                        <div class="engine-image-wrapper">
-                            <img src="../assets/images/engine/live-data.jpg" alt="Live Data Engine" loading="lazy">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-       SECTION 4 — PERFORMANCE & SCALE
-       ============================================================ -->
-    <section class="engine-section engine-reverse" id="scale">
-        <div class="container">
-            <div class="engine-split-grid">
-                <div class="engine-visual">
-                    <div class="engine-card-glass" style="padding: 0;">
-                        <div class="engine-image-wrapper">
-                            <img src="../assets/images/engine/performance-ui.jpg" alt="Performance Scaling"
-                                loading="lazy">
-                        </div>
-                    </div>
-                </div>
-                <div class="engine-content">
-                    <span class="text-accent-v2-alt"
-                        style="font-weight: 800; letter-spacing: 2px;">INFRASTRUCTURE</span>
-                    <h2 style="margin: 20px 0;">Built for Scale</h2>
-                    <p>From local tournaments to city-wide leagues, the engine maintains performance under heavy load.
-                    </p>
-                    <div class="engine-feature-list">
-                        <div class="engine-feature-item"><i>✓</i> Handles 100+ teams</div>
-                        <div class="engine-feature-item"><i>✓</i> Low latency ranking system</div>
-                        <div class="engine-feature-item"><i>✓</i> Optimized data queries</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-       SECTION 5 — ROLE & SECURITY ENGINE
-       ============================================================ -->
-    <section class="engine-section" id="security">
-        <div class="container">
-            <div class="engine-split-grid">
-                <div class="engine-content">
-                    <span class="text-accent-v2" style="font-weight: 800; letter-spacing: 2px;">GOVERNANCE</span>
-                    <h2 style="margin: 20px 0;">Secure Role Management</h2>
-                    <p>Granular role control ensures secure league operations with admin, referee, and team-level
-                        permissions.</p>
-                    <div class="engine-feature-list">
-                        <div class="engine-feature-item"><i>✓</i> Role-based access control</div>
-                        <div class="engine-feature-item"><i>✓</i> Encrypted storage</div>
-                        <div class="engine-feature-item"><i>✓</i> Secure authentication layers</div>
-                    </div>
-                </div>
+            <div class="engine-split-grid"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
                 <div class="engine-visual">
                     <div class="engine-visual-frame"
-                        style="transform: perspective(2000px) rotateY(-10deg); padding: 0;">
-                        <div class="engine-image-wrapper">
-                            <img src="../assets/images/engine/security-ui.jpg" alt="Security Management" loading="lazy">
+                        style="transform: perspective(2000px) rotateY(15deg); border-radius: 40px; box-shadow: 0 50px 100px rgba(99, 102, 241, 0.2);">
+                        <img src="../assets/images/engine/performance-ui.jpg" alt="Infrastructure Scaling"
+                            style="width: 100%; border-radius: 40px; display: block;">
+                    </div>
+                </div>
+                <div class="engine-content">
+                    <span class="text-accent-v2" style="font-weight: 800; letter-spacing: 2px;">GLOBAL
+                        PERFORMANCE</span>
+                    <h2 style="font-size: 2.5rem; margin: 20px 0;">Infrastructure Built for Professional Scale</h2>
+                    <p style="color: var(--engine-text-muted); font-size: 1.15rem;">Our cloud-native infrastructure is
+                        distributed globally to ensure latency is minimized, whether you are running a local bracket or
+                        a nationwide multi-division league.</p>
+                    <div class="hero-actions" style="margin-top: 40px;">
+                        <a href="about.html" class="btn btn-primary">View Technical Specs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 4 — ENGINE ARCHITECTURE FLOW
+       ============================================================ -->
+    <section class="engine-section">
+        <div class="container">
+            <div class="arch-section">
+                <div class="container arch-inner-container">
+                    <div style="text-align: center;">
+                        <span style="color: var(--engine-accent); font-weight: 800; letter-spacing: 2px;">ENGINE
+                            FLOW</span>
+                        <h2 class="arch-heading" style="font-size: 2.5rem; margin-top: 20px;">Automated Processing
+                            Lifecycle</h2>
+                    </div>
+
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="step-number">01</div>
+                            <h4>Automation</h4>
+                            <p>Fixtures and rules generated by the Scheduling Core.</p>
+                        </div>
+                        <div class="arch-step">
+                            <div class="step-number">02</div>
+                            <h4>Live Sync</h4>
+                            <p>Real-time data processing for score updates.</p>
+                        </div>
+                        <div class="arch-step">
+                            <div class="step-number">03</div>
+                            <h4>Infrastructure</h4>
+                            <p>Global cloud-native scaling for high loads.</p>
+                        </div>
+                        <div class="arch-step">
+                            <div class="step-number">04</div>
+                            <h4>Governance</h4>
+                            <p>Secure role management and data integrity.</p>
                         </div>
                     </div>
                 </div>
@@ -248,7 +791,47 @@
         </div>
     </section>
 
-                                                                <!-- ==================== FOOTER ==================== -->
+    <!-- ============================================================
+       SECTION 5 — PERFORMANCE STAT BAND
+       ============================================================ -->
+    <section class="stats-band">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Teams per League</p>
+                </div>
+                <div class="stat-item">
+                    <h3>&lt;100ms</h3>
+                    <p>Sub-ms Latency</p>
+                </div>
+                <div class="stat-item">
+                    <h3>256-bit</h3>
+                    <p>Data Encryption</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SECTION 6 — FINAL CTA (ENTERPRISE DARK)
+       ============================================================ -->
+    <section class="engine-cta-section container">
+        <div class="engine-cta-content">
+            <div
+                style="background: rgba(255, 255, 255, 0.2); color: #ffffff; display: inline-block; padding: 10px 24px; border-radius: 40px; margin-bottom: 30px; font-weight: 800; letter-spacing: 2px; font-size: 0.8rem; border: 1px solid rgba(255, 255, 255, 0.4);">
+                READY TO SCALE?</div>
+            <h2>Initialize the Engine for Your Next League</h2>
+            <p>The most powerful league infrastructure is just one initialization away. Scale fast, automate everything.
+            </p>
+            <div class="engine-cta-btns">
+                <a href="login.html" class="engine-btn-primary">Get Started Now</a>
+                <a href="contact.html" class="engine-btn-secondary">Request Technical Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
     <footer class="footer" id="footer">
         <div class="footer-container">
             <div class="footer-main-grid">
@@ -260,16 +843,27 @@
                         </svg>
                         <span>LeagueForge</span>
                     </a>
-                    <p>High-performance sports management infrastructure for professional leagues, academies, and competitive organizations. We provide the technology that powers the next generation of global sports competition.</p>
+                    <p>High-performance sports management infrastructure for professional leagues, academies, and
+                        competitive organizations. We provide the technology that powers the next generation of global
+                        sports competition.</p>
                     <div class="footer-social">
                         <a href="#" aria-label="Twitter">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
                         </a>
                         <a href="#" aria-label="GitHub">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
                         </a>
                         <a href="#" aria-label="LinkedIn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                            </svg>
                         </a>
                     </div>
                 </div>

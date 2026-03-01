@@ -22,17 +22,17 @@
 
     <!-- ==================== HEADER ==================== -->
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
+
+
+
+
     <header class="header" id="header">
         <div class="container main-header">
             <div class="header-left">
@@ -43,10 +43,11 @@
                     <span>LeagueForge</span>
                 </a>
             </div>
-            
+
             <nav class="header-center" id="main-nav">
                 <div class="nav-dropdown">
-                    <a href="javascript:void(0)" class="nav-link active" id="home-dropdown">Home <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link active" id="home-dropdown">Home <span
+                            class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="../index.html" class="dropdown-item">Home V1</a>
                         <a href="home-v2.html" class="dropdown-item">Home V2</a>
@@ -58,10 +59,11 @@
                 <a href="blog.html" class="nav-link ">Blog</a>
                 <a href="about.html" class="nav-link ">About</a>
                 <a href="contact.html" class="nav-link ">Contact</a>
-                
+
                 <!-- mobile-only items for sidenav -->
                 <div class="nav-dropdown mobile-only">
-                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="nav-link" id="dashboard-mobile-dropdown">Dashboard <span
+                            class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
@@ -69,20 +71,21 @@
                 </div>
                 <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
-            
+
             <div class="header-right">
                 <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">🌙</button>
                 <button class="btn btn-sm btn-ghost rtl-toggle-btn" id="rtl-toggle" aria-label="Toggle RTL">RTL</button>
-                
+
                 <div class="nav-dropdown desktop-only">
-                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard <span class="chevron">▼</span></a>
+                    <a href="javascript:void(0)" class="btn btn-sm btn-ghost header-cta" id="dashboard-cta">Dashboard
+                        <span class="chevron">▼</span></a>
                     <div class="dropdown-menu">
                         <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
                 <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
-                
+
                 <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
                     <span></span><span></span><span></span>
                 </div>
@@ -105,37 +108,43 @@
     <!-- ============================================================
        SECTION 1 — IMMERSIVE NEON HERO
        ============================================================ -->
-    <section class="hero-neon" id="hero">
-        <div class="container">
-            <div class="animate-slide-up">
-                <h1 class="hero-neon-title">The Future of<br>Sports Management</h1>
-                <p class="hero-neon-subtitle">Transform your league with a high-performance engine designed for the next
+    <section class="hero-control-room" id="hero">
+        <div class="control-room-glare"></div>
+        <div class="container control-room-container">
+            <div class="control-room-content animate-slide-up">
+                <div class="control-tag animate-fade-in">
+                    <span class="control-pulse"></span>
+                    Live Engine Control v2.4
+                </div>
+                <h1 class="control-title">
+                    The Future of<br>
+                    <span class="control-highlight">Sports Management</span>
+                </h1>
+                <p class="control-subtitle">Transform your league with a high-performance engine designed for the next
                     generation of sports organizers.</p>
-                <div class="hero-actions" style="justify-content: center; gap: 20px;">
-                    <a href="login.html" class="btn btn-neon">Start Your Evolution</a>
-                    <a href="#ecosystem" class="btn btn-lg btn-glass">Explore View</a>
+                <div class="control-actions">
+                    <a href="login.html" class="btn btn-control-main">Initialize Engine</a>
+                    <a href="#ecosystem" class="btn btn-control-outline">System Overview</a>
                 </div>
             </div>
 
-            <div class="hero-neon-mockup">
-                <div class="hero-mesh-overlay">
-                    <img src="../assets/images/HomeV2-img/hero-mesh.svg" alt="" class="img-v2-preview"
-                        style="opacity: 0.3;">
+            <!-- Floating UI Chips (Ecosystem bits drifting around) -->
+            <div class="ui-chip-orbit">
+                <div class="ui-chip chip-latency floating-smooth" style="--float-delay: 0s; top: 15%; left: 10%;">
+                    <span class="chip-icon">⚡</span>
+                    <span class="chip-label">Engine Latency: <strong>2ms</strong></span>
                 </div>
-                <div class="hero-neon-stats">
-                    <div class="hero-stats-overlay">
-                        <h4>12.4k</h4>
-                        <span>Real-time Players</span>
-                    </div>
-                    <div class="hero-stats-overlay" style="margin-top: 40px;">
-                        <h4>99.9%</h4>
-                        <span>Sync Uptime</span>
-                    </div>
+                <div class="ui-chip chip-streams floating-smooth" style="--float-delay: 1.5s; top: 25%; right: 12%;">
+                    <span class="chip-icon">📡</span>
+                    <span class="chip-label"><strong>12.4k</strong> Active Streams</span>
                 </div>
-                <!-- Mockup Image with Perspective -->
-                <div class="hero-mockup-main">
-                    <img src="../assets/images/HomeV2-img/Futuristic League Control Panel.jpg"
-                        alt="LeagueForge Interface Placeholder" class="img-v2-large" loading="lazy">
+                <div class="ui-chip chip-uptime floating-smooth" style="--float-delay: 0.8s; bottom: 30%; left: 15%;">
+                    <span class="chip-icon">🛡️</span>
+                    <span class="chip-label">Uptime: <strong>99.99%</strong></span>
+                </div>
+                <div class="ui-chip chip-api floating-smooth" style="--float-delay: 2.2s; bottom: 20%; right: 15%;">
+                    <span class="chip-icon">🌐</span>
+                    <span class="chip-label">API Health: <strong>Optimal</strong></span>
                 </div>
             </div>
         </div>

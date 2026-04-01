@@ -274,9 +274,11 @@ p {
 .container {
     width: 100%;
     max-width: var(--container-max);
-    margin-inline: auto;
-    padding-inline: var(--container-padding);
+    margin: 0 auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
 }
+
 
 .section {
     padding: var(--spacing-4xl) 0;
@@ -3153,7 +3155,10 @@ textarea.form-input {
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-height: 380px;
+    text-align: left;
 }
+
 
 .testimonial-v2-footer {
     margin-top: auto;
@@ -3301,10 +3306,13 @@ textarea.form-input {
     height: 80px;
     border-radius: 50%;
     overflow: hidden;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     margin-left: auto;
     margin-right: auto;
+    border: 2px solid var(--accent-primary);
+    background: var(--bg-surface);
 }
+
 
 .command-feedback .profile-img img {
     width: 100%;

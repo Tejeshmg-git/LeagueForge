@@ -452,15 +452,5 @@
 
 [dir="rtl"] .utility-page .btn-ghost {
     display: inline-flex;
-    flex-direction: row-reverse;
     gap: 0.5rem;
-}
-
-[dir="rtl"] .utility-page .btn-ghost::before {
-    content: "←";
-    display: none;
-}
-
-[dir="rtl"] .utility-page .btn-ghost::after {
-    content: "→";
 }

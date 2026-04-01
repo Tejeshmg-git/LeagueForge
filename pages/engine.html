@@ -46,14 +46,17 @@
         .engine-hero {
             position: relative;
             padding: 180px 0 160px;
-            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 40%, rgba(15, 23, 42, 0.4) 100%),
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)),
                 url('../assets/images/engine/engine-hero.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            color: #ffffff;
+            color: #ffffff !important;
             display: flex;
             align-items: center;
+            justify-content: center;
+            text-align: center;
             overflow: hidden;
         }
 
@@ -88,11 +91,11 @@
         }
 
         .btn-engine-outline {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff !important;
             padding: 18px 40px;
             border-radius: 12px;
             font-weight: 800;
@@ -178,6 +181,11 @@
             border-radius: 24px;
             margin: 0 20px;
             padding: 100px 0;
+            text-align: center;
+        }
+
+        .arch-heading {
+            color: #ffffff !important;
         }
 
         [data-theme="dark"] .arch-section {
@@ -366,6 +374,10 @@
             color: #ffffff;
         }
 
+        .engine-content .hero-actions {
+            justify-content: flex-start !important;
+        }
+
         /* --- Final Mobile Responsiveness & Visibility Fixes --- */
         @media (max-width: 991px) {
             .engine-section {
@@ -541,11 +553,11 @@
                         <a href="home-v2.html" class="dropdown-item">Home V2</a>
                     </div>
                 </div>
+                <a href="about.html" class="nav-link ">About</a>
                 <a href="engine.html" class="nav-link active">Engine</a>
                 <a href="features.html" class="nav-link ">Features</a>
                 <a href="pricing.html" class="nav-link ">Pricing</a>
                 <a href="blog.html" class="nav-link ">Blog</a>
-                <a href="about.html" class="nav-link ">About</a>
                 <a href="contact.html" class="nav-link ">Contact</a>
 
                 <!-- mobile-only items for sidenav -->
@@ -557,7 +569,7 @@
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
-                <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
+                <a href="signup.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
 
             <div class="header-right">
@@ -572,7 +584,7 @@
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
-                <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
+                <a href="signup.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
 
                 <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
                     <span></span><span></span><span></span>
@@ -597,20 +609,20 @@
        SECTION 1 — ENGINE HERO (CINEMATIC)
        ============================================================ -->
     <section class="engine-hero reveal-on-scroll" id="hero">
-        <div class="container hero-center-wrap">
-            <div class="engine-hero-content">
+        <div class="container">
+            <div class="engine-hero-content" style="max-width: 850px; margin: 0 auto;">
                 <span class="text-accent-v2 animate-fade-in"
                     style="font-weight: 800; letter-spacing: 2px; margin-bottom: 20px; display: block; color: #818cf8; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">
                     CORE ENGINE V2.0 ACTIVE</span>
                 <h1 class="animate-slide-up">Intelligent <span class="text-gradient">Product Architecture</span></h1>
                 <p class="animate-slide-up"
-                    style="font-size: 1.25rem; color: #ffffff !important; line-height: 1.6; max-width: 600px; animation-delay: 0.1s; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+                    style="font-size: 1.25rem; color: #ffffff !important; line-height: 1.6; max-width: 720px; margin: 0 auto; animation-delay: 0.1s; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
                     A high-performance control system designed to automate competitive leagues with military-grade
                     precision and real-time synchronization.
                 </p>
-                <div class="hero-actions animate-slide-up" style="margin-top: 40px; animation-delay: 0.2s;">
-                    <a href="login.html" class="btn-engine-main">Initialize Core Engine</a>
-                    <a href="#core-modules" class="btn-engine-outline" style="margin-left: 20px;">Explore
+                <div class="hero-actions animate-slide-up" style="margin-top: 40px; animation-delay: 0.2s; justify-content: center;">
+                    <a href="signup.html" class="btn-engine-main">Initialize Core Engine</a>
+                    <a href="#core-modules" class="btn-engine-outline" style="margin: 0 10px;">Explore
                         Architecture</a>
                 </div>
             </div>
@@ -820,12 +832,12 @@
         <div class="engine-cta-content">
             <div
                 style="background: rgba(255, 255, 255, 0.2); color: #ffffff; display: inline-block; padding: 10px 24px; border-radius: 40px; margin-bottom: 30px; font-weight: 800; letter-spacing: 2px; font-size: 0.8rem; border: 1px solid rgba(255, 255, 255, 0.4);">
-                READY TO SCALE?</div>
+                <span dir="ltr">READY TO SCALE?</span></div>
             <h2>Initialize the Engine for Your Next League</h2>
             <p>The most powerful league infrastructure is just one initialization away. Scale fast, automate everything.
             </p>
             <div class="engine-cta-btns">
-                <a href="login.html" class="engine-btn-primary">Get Started Now</a>
+                <a href="signup.html" class="engine-btn-primary">Get Started Now</a>
                 <a href="contact.html" class="engine-btn-secondary">Request Technical Demo</a>
             </div>
         </div>

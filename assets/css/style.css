@@ -1217,7 +1217,7 @@ textarea.form-input {
     bottom: 0;
     overflow-y: auto;
     z-index: var(--z-fixed);
-    transition: transform var(--transition-base);
+    transition: all var(--transition-base);
 }
 
 .sidebar-logo {
@@ -2768,7 +2768,7 @@ textarea.form-input {
     letter-spacing: -0.05em;
     line-height: 0.95;
     color: #fff;
-    margin-bottom: 32px;
+    margin-bottom: 40px;
 }
 
 .control-highlight {
@@ -2792,9 +2792,9 @@ textarea.form-input {
 
 .control-subtitle {
     font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.85);
     max-width: 720px;
-    margin: 0 auto 56px;
+    margin: 0 auto 80px;
     line-height: 1.6;
 }
 
@@ -2804,6 +2804,7 @@ textarea.form-input {
     gap: 24px;
     position: relative;
     z-index: 20;
+    margin-top: 16px;
 }
 
 .btn-control-main {
@@ -3149,6 +3150,15 @@ textarea.form-input {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.testimonial-v2-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
 }
 
 .testimonial-avatar {

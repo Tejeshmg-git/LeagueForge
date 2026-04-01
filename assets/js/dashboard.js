@@ -87,7 +87,7 @@
         document.addEventListener('click', function (e) {
             if (sidebar.classList.contains('open') &&
                 !sidebar.contains(e.target) &&
-                e.target !== toggleBtn) {
+                !toggleBtn.contains(e.target)) {
                 sidebar.classList.remove('open');
                 document.body.style.overflow = '';
             }

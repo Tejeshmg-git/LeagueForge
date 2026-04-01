@@ -524,9 +524,10 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 0;
+        padding: 12px 0;
         border-bottom: 1px solid var(--border-color-light);
         text-align: right;
+        font-size: 0.875rem;
     }
 
     .table-responsive td:last-child {
@@ -535,10 +536,13 @@
 
     .table-responsive td::before {
         content: attr(data-label);
-        font-weight: var(--font-weight-semibold);
-        color: var(--text-muted);
+        font-weight: 700;
+        color: var(--text-primary);
         text-align: left;
         margin-inline-end: 20px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
     .table-responsive .btn {
@@ -648,5 +652,105 @@
 
     .footer-legal-links {
         justify-content: flex-end !important;
+    }
+}
+
+/* --------------------------------------------------
+   DASHBOARD RESPONSIVENESS (Utility & Layout)
+   -------------------------------------------------- */
+@media (max-width: 1023px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        left: calc(-1 * var(--sidebar-width));
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.2);
+    }
+
+    [dir="rtl"] .sidebar {
+        left: auto;
+        right: calc(-1 * var(--sidebar-width));
+        box-shadow: -20px 0 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    [dir="rtl"] .sidebar.open {
+        left: auto;
+        right: 0;
+    }
+
+    .dashboard-main {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    /* Fixed header on mobile dashboard */
+    .dashboard-header {
+        position: sticky;
+        top: 0;
+        background: var(--bg-surface);
+        z-index: 50;
+        padding-block: var(--spacing-sm);
+        margin-inline: calc(-1 * var(--spacing-md));
+        padding-inline: var(--spacing-md);
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    #sidebar-toggle {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-title {
+        font-size: var(--font-size-xl);
+    }
+
+    /* Stack grid elements more aggressively on dashboard */
+    .dashboard-section .grid-4,
+    .dashboard-section .grid-3,
+    .dashboard-section .grid-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dashboard-section .stat-card {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .dashboard-section .stat-card .stat-icon {
+        margin: 0;
+    }
+
+    .dashboard-section .stat-card .stat-value {
+        font-size: var(--font-size-xl);
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-header {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header .flex {
+        width: auto;
+        justify-content: flex-start;
+        margin-bottom: 0;
+    }
+
+    .dashboard-header .nav-actions {
+        width: auto;
+        justify-content: flex-end;
+        border-top: none;
+        padding-top: 0;
     }
 }

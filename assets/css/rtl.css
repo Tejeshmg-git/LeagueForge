@@ -278,6 +278,37 @@
     justify-content: center;
 }
 
+/* --- Engine Page RTL --- */
+[dir="rtl"] .engine-split-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .engine-visual-frame {
+    transform: perspective(2000px) rotateY(-15deg) !important;
+}
+
+/* --- How it Works RTL --- */
+[dir="rtl"] .how-step {
+    flex-direction: row-reverse !important;
+}
+
+[dir="rtl"] .how-step-reverse {
+    flex-direction: row !important;
+}
+
+/* --- Home V2 RTL --- */
+[dir="rtl"] .compare-grid,
+[dir="rtl"] .ecosystem-grid,
+[dir="rtl"] .bracket-grid,
+[dir="rtl"] .infra-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .compare-manual {
+    border-right: none !important;
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+
 @media (max-width: 768px) {
     [dir="rtl"] .hero-split-actions {
         flex-direction: column;
@@ -307,7 +338,59 @@
 [dir="rtl"] .footer-legal-links a,
 [dir="rtl"] .footer-tagline {
     unicode-bidi: plaintext;
-    text-align: right !important;
+    text-align: right;
+}
+
+/* --- Centering Overrides (RTL) --- */
+[dir="rtl"] .text-center,
+[dir="rtl"] .section-header,
+[dir="rtl"] .hero,
+[dir="rtl"] .engine-hero,
+[dir="rtl"] .hero-control-room,
+[dir="rtl"] .arch-section,
+[dir="rtl"] .cta-section,
+[dir="rtl"] .engine-cta-section,
+[dir="rtl"] .engine-cta-content,
+[dir="rtl"] .cta-final,
+[dir="rtl"] .cta-pricing,
+[dir="rtl"] .guarantee-banner,
+[dir="rtl"] .use-case-card,
+[dir="rtl"] .premium-hero,
+[dir="rtl"] .hero-container,
+[dir="rtl"] .hero-content,
+[dir="rtl"] .newsletter-brand-card,
+[dir="rtl"] .utility-page,
+[dir="rtl"] .error-page,
+[dir="rtl"] .utility-page div,
+[dir="rtl"] .error-page div,
+[dir="rtl"] .metrics-section .text-center,
+[dir="rtl"] [style*="text-align: center"],
+[dir="rtl"] .about-glass-card[style*="text-align: center"] {
+    text-align: center !important;
+}
+
+[dir="rtl"] .text-center *,
+[dir="rtl"] .section-header *,
+[dir="rtl"] .hero *,
+[dir="rtl"] .engine-hero *,
+[dir="rtl"] .hero-control-room *,
+[dir="rtl"] .arch-section *,
+[dir="rtl"] .cta-section *,
+[dir="rtl"] .engine-cta-section *,
+[dir="rtl"] .engine-cta-content *,
+[dir="rtl"] .cta-final *,
+[dir="rtl"] .cta-pricing *,
+[dir="rtl"] .guarantee-banner *,
+[dir="rtl"] .use-case-card *,
+[dir="rtl"] .premium-hero *,
+[dir="rtl"] .hero-container *,
+[dir="rtl"] .hero-content *,
+[dir="rtl"] .newsletter-brand-card *,
+[dir="rtl"] .utility-page *,
+[dir="rtl"] .error-page *,
+[dir="rtl"] [style*="text-align: center"] *,
+[dir="rtl"] .metrics-section .text-center * {
+    text-align: center !important;
 }
 
 /* --- Explicit RTL Footer Fixes --- */
@@ -317,9 +400,45 @@
 }
 
 [dir="rtl"] .footer-brand .logo,
-[dir="rtl"] .footer-social {
+[dir="rtl"] .footer-social,
+[dir="rtl"] .hero-actions,
+[dir="rtl"] .section-label {
     justify-content: flex-start;
     /* flex-start is right in RTL */
+}
+
+[dir="rtl"] .trending-item {
+    flex-direction: column !important; /* Force column in RTL */
+    align-items: flex-start; /* Aligns to right in RTL */
+}
+
+[dir="rtl"] .trending-copy {
+    text-align: right;
+}
+
+[dir="rtl"] .popular-rank {
+    margin-right: 0;
+    margin-left: 24px;
+}
+
+[dir="rtl"] .pop-cat {
+    margin-right: 0;
+    margin-left: 8px;
+}
+
+[dir="rtl"] .text-center .hero-actions,
+[dir="rtl"] .engine-hero .hero-actions,
+[dir="rtl"] .engine-content .hero-actions,
+[dir="rtl"] .engine-cta-section .hero-actions,
+[dir="rtl"] .cta-pricing div[style*="display: flex"],
+[dir="rtl"] .guarantee-banner .guarantee-badges,
+[dir="rtl"] .guarantee-banner div[style*="display: flex"] {
+    justify-content: center !important;
+}
+
+[dir="rtl"] .engine-split-grid .engine-content .hero-actions {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
 }
 
 @media (max-width: 576px) {
@@ -329,4 +448,19 @@
         align-items: flex-start;
         /* flex-start cross-axis is right in RTL */
     }
+}
+
+[dir="rtl"] .utility-page .btn-ghost {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.5rem;
+}
+
+[dir="rtl"] .utility-page .btn-ghost::before {
+    content: "←";
+    display: none;
+}
+
+[dir="rtl"] .utility-page .btn-ghost::after {
+    content: "→";
 }

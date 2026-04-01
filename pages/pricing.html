@@ -52,11 +52,11 @@
                         <a href="home-v2.html" class="dropdown-item">Home V2</a>
                     </div>
                 </div>
+                <a href="about.html" class="nav-link ">About</a>
                 <a href="engine.html" class="nav-link ">Engine</a>
                 <a href="features.html" class="nav-link ">Features</a>
                 <a href="pricing.html" class="nav-link active">Pricing</a>
                 <a href="blog.html" class="nav-link ">Blog</a>
-                <a href="about.html" class="nav-link ">About</a>
                 <a href="contact.html" class="nav-link ">Contact</a>
 
                 <!-- mobile-only items for sidenav -->
@@ -68,7 +68,7 @@
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
-                <a href="login.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
+                <a href="signup.html" class="btn btn-sm btn-primary mobile-cta mobile-only">Get Started</a>
             </nav>
 
             <div class="header-right">
@@ -83,7 +83,7 @@
                         <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
                     </div>
                 </div>
-                <a href="login.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
+                <a href="signup.html" class="btn btn-sm btn-primary desktop-only" id="header-cta-gs">Get Started</a>
 
                 <div class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
                     <span></span><span></span><span></span>
@@ -216,18 +216,32 @@
         }
 
         .plan-price {
-            font-size: 48px;
-            font-weight: 800;
+            font-size: 1.1rem;
+            font-weight: 700;
             margin-bottom: 30px;
             display: flex;
             align-items: baseline;
-            gap: 4px;
+            gap: 6px;
+            color: var(--text-secondary);
         }
 
-        .plan-price span {
-            font-size: 16px;
+        .price-value {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .price-duration {
+            font-size: 1rem;
             font-weight: 500;
             color: var(--text-secondary);
+        }
+
+        .plan-price.is-custom {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--text-primary);
         }
 
         .plan-features {
@@ -853,8 +867,8 @@
                 <!-- Starter -->
                 <div class="price-card">
                     <div class="plan-name">Starter</div>
-                    <div class="plan-price">$<span class="price-value" data-monthly="0" data-annual="0">0</span><span
-                            class="price-duration">/mo</span></div>
+                    <div class="plan-price"><span class="price-currency">$</span><span class="price-value"
+                                data-monthly="0" data-annual="0">0</span><span class="price-duration">/mo</span></div>
                     <ul class="plan-features">
                         <li><i class="check">✓</i> Up to 4 teams</li>
                         <li><i class="check">✓</i> 1 active league</li>
@@ -863,14 +877,14 @@
                         <li class="disabled-feature"><i class="cross">✗</i> Player advanced stats</li>
                         <li class="disabled-feature"><i class="cross">✗</i> Custom branding</li>
                     </ul>
-                    <a href="login.html" class="btn btn-secondary" style="width: 100%;">Get Started Free</a>
+                    <a href="signup.html" class="btn btn-secondary" style="width: 100%;">Get Started Free</a>
                 </div>
 
                 <!-- Pro -->
                 <div class="price-card featured">
                     <div class="plan-name">Pro</div>
-                    <div class="plan-price">$<span class="price-value" data-monthly="29" data-annual="23">29</span><span
-                            class="price-duration">/mo</span></div>
+                    <div class="plan-price"><span class="price-currency">$</span><span class="price-value"
+                                data-monthly="29" data-annual="23">29</span><span class="price-duration">/mo</span></div>
                     <ul class="plan-features">
                         <li><i class="check">✓</i> Up to 24 teams</li>
                         <li><i class="check">✓</i> 5 active leagues</li>
@@ -879,13 +893,13 @@
                         <li><i class="check">✓</i> Admin analytics</li>
                         <li class="disabled-feature"><i class="cross">✗</i> Mobile App White-label</li>
                     </ul>
-                    <a href="login.html" class="btn btn-primary" style="width: 100%;">Start 14-Day Trial</a>
+                    <a href="signup.html" class="btn btn-primary" style="width: 100%;">Start 14-Day Trial</a>
                 </div>
 
                 <!-- Enterprise -->
                 <div class="price-card">
                     <div class="plan-name">Enterprise</div>
-                    <div class="plan-price">Custom</div>
+                    <div class="plan-price is-custom">Custom</div>
                     <ul class="plan-features">
                         <li><i class="check">✓</i> Unlimited everything</li>
                         <li><i class="check">✓</i> White-label mobile app</li>

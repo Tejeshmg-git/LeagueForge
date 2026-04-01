@@ -82,13 +82,13 @@
         const toggle = document.getElementById('mobile-nav-toggle');
         const nav = document.getElementById('main-nav');
 
-        if (toggle && nav) {
-            toggle.addEventListener('click', function () {
-                toggle.classList.toggle('active');
-                nav.classList.toggle('open');
-                document.body.classList.toggle('no-scroll');
-            });
-        }
+        if (!toggle || !nav) return;
+        
+        toggle.addEventListener('click', function () {
+            toggle.classList.toggle('active');
+            nav.classList.toggle('open');
+            document.body.classList.toggle('no-scroll');
+        });
 
         // Handle Mobile Dropdown Clicks (for all dropdowns in nav)
         const dropdowns = nav.querySelectorAll('.nav-dropdown');
